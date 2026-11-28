@@ -37,7 +37,7 @@ from src.habitat import (
 from src.geom import get_cam_intr, get_scene_bnds
 from src.vlm import VLM
 from src.tsdf import TSDFPlanner
-from gpt import qwen3_vl
+from gpt import qwen3_5
 from evaluation import score
 from src.plotting import save_and_close_figure
 from Jev_scripts.online_hook import (
@@ -56,6 +56,14 @@ from InternDecision_scripts.runtime_policy import use_vlm_planner_perception
 from InternDecision_scripts.runtime_utils import scene_dataset_config_path
 
 
+def parse_relevant_regions(response, regions):
+    text = response.strip()
+    if text.lower().startswith("region:"):
+        text = text.split(":", 1)[1]
+    names = [part.strip() for part in text.split(",")]
+    return [regions.index(name) for name in names if name != "unknown" and name in regions]
+
+
 def main(cfg, question_indices=None, progress_path=None, append_trace=False):
     camera_tilt = cfg.camera_tilt_deg * np.pi / 180
     jev_cfg = cfg.get("jev", {})
@@ -66,6 +74,10 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
     intern_enabled = bool(intern_cfg.get("enabled", False))
     if jev_enabled and intern_enabled:
         raise ValueError("Enable either jev or intern_decision, not both")
+    full_cfg = cfg.get("intern_full_call", {})
+    full_enabled = bool(full_cfg.get("enabled", False))
+    if full_enabled and (jev_enabled or intern_enabled):
+        raise ValueError("intern_full_call cannot run with jev or intern_decision")
     intern_evidence_mode = str(intern_cfg.get("evidence_mode", "vlm_state"))
     intern_action_mode = str(intern_cfg.get("action_mode", "planner_candidates"))
     intern_trace_path = os.path.join(str(cfg.output_dir), "intern_decisions.jsonl")
@@ -84,10 +96,13 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
     scene_data_path = cfg.scene_data_path
     output_dir = cfg.output_dir
     seed = cfg.seed
-    qwen_device = str(intern_cfg.get("device") or cfg.vlm.get("device", "cuda:0") or "cuda:0")
+    qwen_device = str(
+        full_cfg.get("device") or intern_cfg.get("device")
+        or cfg.vlm.get("device", "cuda:0") or "cuda:0"
+    )
 
     def _qwen_call(prompt_path, ex_prompt, img_path=None):
-        return qwen3_vl(prompt_path, ex_prompt, img_path, device=qwen_device)
+        return qwen3_5(prompt_path, ex_prompt, img_path, device=qwen_device)
 
     # Prompt
     region_prompt = "./prompt/region.txt"
@@ -152,6 +167,25 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
             text = _qwen_call(answer_prompt, f"Q: {question_text}\nA: ", image_for_answer)
             return text.replace("A:", "").strip()
         intern_runtime = runtime_from_config(intern_cfg, qwen_fn=_qwen_answer)
+    full_backend = None
+    if full_enabled:
+        from InternDecision_scripts.full_call_backend import InternFullCallBackend
+        from InternDecision_scripts.intern_decision_engine import InternDecisionEngine
+
+        full_engine = InternDecisionEngine(
+            checkpoint=full_cfg.get("checkpoint") or "/ssd/wyzhang/all_models/Intern-Decision-4B",
+            device=qwen_device,
+            dtype=str(full_cfg.get("dtype", "bfloat16")),
+            temperature=float(full_cfg.get("temperature", 1.99241824)),
+        )
+        full_backend = InternFullCallBackend(
+            full_engine,
+            answer_backend=str(full_cfg.get("answer_backend", "qwen3_5")),
+            qwen_fn=_qwen_call if str(full_cfg.get("answer_backend", "qwen3_5")) == "qwen3_5" else None,
+            region_threshold=float(full_cfg.get("region_threshold", 0.5)),
+            stop_threshold=float(full_cfg.get("stop_threshold", 0.5)),
+            max_regions=int(full_cfg.get("max_regions", 3)),
+        )
     use_planner_perception = use_vlm_planner_perception(
         intern_enabled, intern_action_mode, evidence_mode=intern_evidence_mode
     )
@@ -177,6 +211,13 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
         )
 
         result = {"question_ind": question_ind, "jev_decisions": [], "intern_decisions": []}
+        if full_backend is not None:
+            result.update({
+                "region_backend": "intern_decision_4b",
+                "stop_backend": "intern_decision_4b",
+                "answer_backend": full_backend.answer_backend,
+                "judge_backend": "intern_decision_4b",
+            })
         if intern_runtime is not None:
             intern_runtime.reset_episode(str(question_ind))
         question_data = questions_data[question_ind]
@@ -264,14 +305,15 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
             regs_list = []
             logging.info("Intern-Decision evidence mode %s: skipping VLM region recognition", intern_evidence_mode)
         else:
-            ex_prompt = f"QUESTION: {question}\nREGION: "
-            regs = _qwen_call(region_prompt, ex_prompt)
-            regs = regs.split(",")
-            regs_list = []
-            for r in regs:
-                if (r != 'unknown') and (r in regions):
-                    regs_list.append(regions.index(r))
-            logging.info(f"regs: {regs}")
+            if full_backend is not None:
+                regs_list = full_backend.select_regions(question, regions)
+                regs = [regions[index] for index in regs_list]
+            else:
+                ex_prompt = f"QUESTION: {question}\nREGION: "
+                regs = _qwen_call(region_prompt, ex_prompt)
+                regs_list = parse_relevant_regions(regs, regions)
+                logging.info(f"regs: {regs}; parsed region indices: {regs_list}")
+                regs = regs.split(",")
         result["regs_list"] = regs
         result["path"] = {}
 
@@ -353,20 +395,24 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
                 # condition. Image/object Intern conditions pass evidence directly
                 # to the decision model.
                 ex_prompt = f"QUESTION: {question}"
-                stop_explore = (
-                    "no"
-                    if intern_enabled and intern_evidence_mode != "vlm_state"
-                    else _qwen_call(explore_prompt, ex_prompt, img_path)
-                )
+                if full_backend is not None:
+                    stop_explore = "yes" if full_backend.should_stop(question, img_path) else "no"
+                elif intern_enabled and intern_evidence_mode != "vlm_state":
+                    stop_explore = "no"
+                else:
+                    stop_explore = _qwen_call(explore_prompt, ex_prompt, img_path)
                 stop_vlm_yes = "yes" in stop_explore.lower()
                 perception_summary.update({
                     "stop_vlm_label": "yes" if stop_vlm_yes else "no",
                     "stop_vlm_raw": stop_explore,
                 })
                 if stop_vlm_yes and not jev_enabled and not intern_enabled:
-                    ex_prompt = f"Q: {question}\nA: "
-                    gen_answer = _qwen_call(answer_prompt, ex_prompt, img_path)
-                    gen_answer = gen_answer.replace("A:", "").strip()
+                    if full_backend is not None:
+                        gen_answer = full_backend.answer(question, img_path)
+                    else:
+                        ex_prompt = f"Q: {question}\nA: "
+                        gen_answer = _qwen_call(answer_prompt, ex_prompt, img_path)
+                        gen_answer = gen_answer.replace("A:", "").strip()
                     logging.info(f"gen_answer: {gen_answer}")
                     find_answer = True
                     break
@@ -807,13 +853,20 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
                 if answer_result.error_type:
                     result["answer_error_type"] = answer_result.error_type
             else:
-                gen_answer = _qwen_call(random_answer_prompt, question)
-                gen_answer = gen_answer.replace("A:", "").strip()
+                if full_backend is not None:
+                    gen_answer = full_backend.answer(question, None)
+                else:
+                    gen_answer = _qwen_call(random_answer_prompt, question)
+                    gen_answer = gen_answer.replace("A:", "").strip()
             logging.info(f"gen_answer: {gen_answer}")
 
         ex_prompt = f"Question: {question}\nAnswer: {answer}\nResponse: {gen_answer}\nYour mark: "
         img_path = os.path.join(episode_data_dir, f"{cnt_step}.png")
-        EAC = _qwen_call(score_prompt, ex_prompt, img_path)
+        EAC = (
+            full_backend.judge(question, answer, gen_answer, img_path)
+            if full_backend is not None
+            else _qwen_call(score_prompt, ex_prompt, img_path)
+        )
 
         # Episode summary
         logging.info(f"\n== Episode Summary")
