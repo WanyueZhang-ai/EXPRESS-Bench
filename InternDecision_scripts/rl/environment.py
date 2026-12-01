@@ -15,7 +15,7 @@ ACTIONS = ("move_forward", "turn_left", "turn_right", "stop")
 
 
 class HabitatTrainingEnvironment:
-    def __init__(self, tasks, scene_root, output_dir, answer_reward=None, max_steps=64, seed=42):
+    def __init__(self, tasks, scene_root, output_dir, answer_reward=None, max_steps=64, seed=42, retrieval_frames=8):
         if not tasks or max_steps < 1:
             raise ValueError("nonempty tasks and positive max_steps required")
         self.tasks, self.scene_root = tasks, Path(scene_root)
@@ -24,7 +24,7 @@ class HabitatTrainingEnvironment:
         self.max_steps, self.seed = max_steps, seed
         self.index, self.episode = -1, 0
         self.sim = None
-        self.memory = EpisodeMemory()
+        self.memory = EpisodeMemory(retrieval_frames=retrieval_frames)
 
     def close(self):
         if self.sim is not None:

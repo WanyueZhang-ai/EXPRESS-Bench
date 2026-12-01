@@ -1,12 +1,12 @@
-"""Local Qwen3-VL replacement for the former OpenAI GPT-4o calls."""
+"""Local Qwen3.5-4B replacement for the former OpenAI GPT-4o calls."""
 
 import os
 from pathlib import Path
 from typing import Optional
 
 
-QWEN3_VL_MODEL_PATH = os.environ.get(
-    "QWEN3_VL_MODEL_PATH", "/ssd/wyzhang/all_models/Qwen3-VL-8B-Instruct"
+QWEN3_5_MODEL_PATH = os.environ.get(
+    "QWEN3_5_MODEL_PATH", "/ssd/wyzhang/all_models/Qwen3.5-4B"
 )
 
 _MODEL = None
@@ -32,24 +32,24 @@ def prompt_make(prompt_path, ex_prompt):
         return prompt_system, prompt
 
 
-def _load_qwen3_vl(device=None):
+def _load_qwen3_5(device=None):
     global _MODEL, _PROCESSOR, _MODEL_DEVICE
-    requested_device = device if device is not None else os.environ.get("QWEN3_VL_DEVICE")
+    requested_device = device if device is not None else os.environ.get("QWEN3_5_DEVICE")
     if _MODEL is not None and _PROCESSOR is not None:
         if requested_device and _MODEL_DEVICE and str(requested_device) != str(_MODEL_DEVICE):
-            raise RuntimeError(f"Qwen3-VL already loaded on {_MODEL_DEVICE}; requested {requested_device}")
+            raise RuntimeError(f"Qwen3.5-4B already loaded on {_MODEL_DEVICE}; requested {requested_device}")
         return _MODEL, _PROCESSOR
 
-    model_path = Path(QWEN3_VL_MODEL_PATH).expanduser()
+    model_path = Path(QWEN3_5_MODEL_PATH).expanduser()
     if not model_path.is_dir():
-        raise FileNotFoundError(f"Qwen3-VL local model directory does not exist: {model_path}")
+        raise FileNotFoundError(f"Qwen3.5-4B local model directory does not exist: {model_path}")
     if not (model_path / "config.json").is_file():
-        raise FileNotFoundError(f"Qwen3-VL directory is missing config.json: {model_path}")
+        raise FileNotFoundError(f"Qwen3.5-4B directory is missing config.json: {model_path}")
 
     import torch
-    from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+    from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
 
-    _MODEL = Qwen3VLForConditionalGeneration.from_pretrained(
+    _MODEL = Qwen3_5ForConditionalGeneration.from_pretrained(
         str(model_path),
         dtype="auto",
         device_map=_device_map_for(requested_device),
@@ -67,14 +67,14 @@ def _load_qwen3_vl(device=None):
     return _MODEL, _PROCESSOR
 
 
-def qwen3_vl(
+def qwen3_5(
     prompt_path: str,
     ex_prompt: str,
     img_path: Optional[str] = None,
     *,
     device: Optional[str] = None,
 ) -> str:
-    """Generate a response with the local Qwen3-VL checkpoint.
+    """Generate a response with the local Qwen3.5-4B checkpoint.
 
     The function keeps the call signature used by ``main.py`` so region
     selection, exploration stopping, answer generation, and EAC scoring all
@@ -98,11 +98,12 @@ def qwen3_vl(
         {"role": "user", "content": user_content},
     ]
 
-    model, processor = _load_qwen3_vl(device=device)
+    model, processor = _load_qwen3_5(device=device)
     inputs = processor.apply_chat_template(
         messages,
         tokenize=True,
         add_generation_prompt=True,
+        enable_thinking=False,
         return_dict=True,
         return_tensors="pt",
     )

@@ -13,6 +13,7 @@ import math
 import pickletools
 import re
 import statistics
+import struct
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -54,7 +55,7 @@ def safe_pickle_read(path: Path) -> Any:
         if n in {"SHORT_BINUNICODE", "BINUNICODE", "BINUNICODE8", "STRING"}:
             stack.append(arg); continue
         if n in {"SHORT_BINBYTES", "BINBYTES", "BINBYTES8", "BYTEARRAY8"}:
-            stack.append(Opaque("bytes", len(arg) if hasattr(arg, "__len__") else None)); continue
+            stack.append(Opaque("bytes", bytes(arg) if isinstance(arg, (bytes, bytearray)) else None)); continue
         if n == "EMPTY_DICT": stack.append({}); continue
         if n == "EMPTY_LIST": stack.append([]); continue
         if n == "EMPTY_TUPLE": stack.append(()); continue
@@ -110,7 +111,17 @@ def safe_pickle_read(path: Path) -> Any:
             stack.append(Opaque(getattr(fn, "label", "object"), args)); continue
         if n == "BUILD":
             state = stack.pop() if stack else None
-            if stack and isinstance(stack[-1], dict) and isinstance(state, dict): stack[-1].update(state)
+            if stack and isinstance(stack[-1], dict) and isinstance(state, dict):
+                stack[-1].update(state)
+            elif stack and isinstance(stack[-1], Opaque) and isinstance(state, Opaque) and state.label == "bytes":
+                # Habitat stores magnum Vector3/Vector4 coordinates as raw
+                # little-endian float bytes. Decode only these inert numeric
+                # payloads; no pickle globals are executed.
+                raw = state.value
+                if isinstance(raw, (bytes, bytearray)) and stack[-1].label.endswith("Vector3") and len(raw) >= 12:
+                    stack[-1].value = struct.unpack("<3f", raw[:12])
+                elif isinstance(raw, (bytes, bytearray)) and stack[-1].label.endswith("Vector4") and len(raw) >= 16:
+                    stack[-1].value = struct.unpack("<4f", raw[:16])
             continue
         if n in {"PERSID", "BINPERSID", "NEXT_BUFFER", "READONLY_BUFFER"}:
             stack.append(Opaque(n)); continue

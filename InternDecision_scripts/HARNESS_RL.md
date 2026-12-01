@@ -24,9 +24,11 @@
 
 当前 critic 使用预算、路程、证据覆盖及目标距离的六维特征。目标距离只进入 critic。未来可以加入更丰富的可见状态编码。
 
-默认终局 QA reward 为固定 VLM 答案与 gold 的规范化精确匹配，适合先跑通短答案。开放式回答应替换 `answer_reward(task, state)` 回调为经过验证的语义评审器。未提供证据标注时训练使用答案奖励及动作成本，充分性/收益辅助标签缺失时跳过。此模式不能声称具有 grounding reward。
+默认终局 QA reward 为固定 VLM 答案与 gold 的规范化精确匹配，适合先跑通短答案。开放式回答可选用下述 EAC 等级奖励，或将 `answer_reward(task, state)` 回调替换为经过验证的语义评审器。未提供证据标注时训练使用答案奖励及动作成本，充分性/收益辅助标签缺失时跳过。此模式不能声称具有 grounding reward。
 
-本地验证结果为 10 项新增测试和 29 项 Intern-Decision 回归测试通过，四种原有路由 smoke case 通过，配置 dry-run 通过。完整旧测试中两个模块因缺少 Prismatic 无法导入。尚未运行真实模型训练或 Habitat 数据集评估。
+现有可选项 `--reward-mode benchmark_accuracy` 用与评测相同的本地 Qwen EAC 提示词，将回答准确性等级 0–5 除以 5 作为终局奖励；默认仍为 `exact_match`。该分数来自模型评审，且每个训练 episode 需要额外一次 Qwen 调用。`--retrieval-frames` 可单独限制训练请求中的历史 RGB 帧数；缩小帧数能降低全参数 PPO 的激活显存占用，但评测若继续使用 8 帧，训练和评测的输入分布会不同。
+
+本机验证了 9 项 VLN 测试、10 项 harness RL 测试和 29 项 Intern-Decision 回归测试；真实 HM3D 场景的 Habitat reset/stop 与 1 次 4B PPO 更新也已运行。仍需独立的 SimpleVLN 验证集和正式评估。
 
 ## 环境要求
 
@@ -82,7 +84,7 @@ python -m InternDecision_scripts.rl.run --phase ppo \
   --device cuda:0 --answer-device cuda:1
 ```
 
-collect 和 PPO 会调用本地 Qwen-VL。通过 `QWEN3_VL_MODEL_PATH` 指定答案模型位置。PPO 每次更新采集完整 episode，旧 rollout 不跨更新重复使用。有限预算耗尽作为任务终态，GAE 实现另支持外部截断时的 bootstrap。反事实分支只生成辅助监督，不进入 on-policy action 样本。
+collect 和 PPO 会调用本地 Qwen3.5-4B。通过 `QWEN3_5_MODEL_PATH` 指定答案模型位置。PPO 每次更新采集完整 episode，旧 rollout 不跨更新重复使用。有限预算耗尽作为任务终态，GAE 实现另支持外部截断时的 bootstrap。反事实分支只生成辅助监督，不进入 on-policy action 样本。
 
 静态环境分支仅恢复 agent pose，适用于没有物体交互和随机动力学的该环境。加入动态物体或随机控制器后，需要保存并恢复完整 simulator/RNG/controller 状态。
 
@@ -132,36 +134,67 @@ python -m InternDecision_scripts.run_intern_decision --smoke
 不加入移动惩罚或距离塑形。metrics.jsonl 增加 success、spl、goal_distance、path_length、
 steps、stop_called、budget_exhausted；其中 steps 为实际移动/转向次数，不含 stop。
 
-### 数据转换
+### 数据转换与本机运行
 
-官方 parquet 实际 schema 尚未在本接入中验证，因此不提供猜测字段名的隐式适配。
-先检查本地 manifest，用 JSON 明确映射标准字段到源字段的点分路径。
-`goals` 源值必须为 `[{"position": [x,y,z]}]`；字符串 JSON 或其他布局需先规范化。
-例如源数据已经同名时 mapping.json 为：
+已核对 `/ssd/wyzhang/.github/all_datasets/SimpleVLN_RL_Data/manifests/vln_train.parquet`：
+6,901 条 episode，其中 MP3D 3,901 条、HM3D 3,000 条。位姿、目标、指令在
+`episode` JSON 字符串内，指令是 `instruction.instruction_text`，目标半径是
+`goals[0].radius`（本文件为 0.5m 或 3.0m）。显式 mapping 已保存为
+`InternDecision_scripts/rl/simplevln_mapping.json`。转换器支持 JSON 字符串内的
+点分路径及列表下标，例如 `episode.goals.0.radius`。
 
-```json
-{"scene_id":"scene_id","instruction":"instruction","start_position":"start_position","start_rotation":"start_rotation","goals":"goals"}
-```
+本机 `/ssd/wyzhang/EXPRESS-Bench/data` 有全部 3,000 条 HM3D episode 对应的
+GLB 和 navmesh，但缺少 MP3D 场景。现有 `data/express-bench.json` 与 592 条
+HM3D episode 共享场景；以下命令把这些场景从训练集剔除，留下 2,408 条。
+这里的 EXPRESS 文件仅用于防止场景泄漏，**不是** SimpleVLN 验证集。
+
+从本分支仓库根目录运行。基础 Python 有 pyarrow，可用于转换；`express-intern`
+环境有模型和 Habitat，但需要在进程启动前补充 EGL 库目录。转换和 smoke
+输出已在本机生成；重复执行时请为 `--output` 指定新的路径。
 
 ```bash
-# parquet 输入额外需要 pyarrow；JSON 输入无需额外依赖。
 python -m InternDecision_scripts.rl.tasks \
-  --input /path/to/vln_train.parquet --mapping mapping.json \
-  --holdout-tasks heldout_questions.json --output train_vln.json
+  --input /ssd/wyzhang/.github/all_datasets/SimpleVLN_RL_Data/manifests/vln_train.parquet \
+  --mapping InternDecision_scripts/rl/simplevln_mapping.json \
+  --holdout-tasks data/express-bench.json \
+  --scene-root /ssd/wyzhang/EXPRESS-Bench/data \
+  --available-scenes-only --exclude-heldout-scenes \
+  --output /ssd/wyzhang/EXPRESS-Bench-runs/simplevln-hm3d-train.json
 
-python -m InternDecision_scripts.rl.run --phase ppo \
-  --checkpoint /path/to/initialized-Intern-Decision \
-  --tasks train_vln.json --holdout-tasks heldout_questions.json \
-  --scene-root /path/to/scene_datasets --output ./runs/vln-ppo \
-  --max-steps 64 --updates 10 --device cuda:0
+export LD_LIBRARY_PATH=/ssd/wyzhang/miniconda3/pkgs/libegl-1.7.0-ha4b6fd6_5/lib:/ssd/wyzhang/miniconda3/envs/express-intern/lib:${LD_LIBRARY_PATH:-}
+export CUDA_VISIBLE_DEVICES=2
+PY=/ssd/wyzhang/miniconda3/envs/express-intern/bin/python
+
+# 首先只验证一个训练更新；输出目录必须是新路径。
+"$PY" -m InternDecision_scripts.rl.run --phase ppo \
+  --checkpoint /ssd/wyzhang/all_models/Intern-Decision-4B \
+  --tasks /ssd/wyzhang/EXPRESS-Bench-runs/simplevln-hm3d-train.json \
+  --holdout-tasks data/express-bench.json \
+  --scene-root /ssd/wyzhang/EXPRESS-Bench/data \
+  --output /ssd/wyzhang/EXPRESS-Bench-runs/simplevln-ppo-smoke \
+  --updates 1 --max-steps 1 --device cuda:0
+
+# 正式运行需另用新的 output 目录，按显存和实验预算设置更新数。
+"$PY" -m InternDecision_scripts.rl.run --phase ppo \
+  --checkpoint /ssd/wyzhang/all_models/Intern-Decision-4B \
+  --tasks /ssd/wyzhang/EXPRESS-Bench-runs/simplevln-hm3d-train.json \
+  --holdout-tasks data/express-bench.json \
+  --scene-root /ssd/wyzhang/EXPRESS-Bench/data \
+  --output /ssd/wyzhang/EXPRESS-Bench-runs/simplevln-ppo-run1 \
+  --updates 100 --max-steps 64 --device cuda:0
 ```
 
-转换会明确设置 split=train，因此输入必须已由使用者确认为训练 manifest。
-转换器和训练入口都会检查 held-out 场景交集，规范化 HM3D 数字前缀与资产文件后缀；
-未覆盖的自定义别名仍需人工核对。不会覆盖已有输出。
+`CUDA_VISIBLE_DEVICES=2` 是本机验证时选择的物理 GPU，命令中的 `cuda:0`
+指它映射后的进程内编号；运行前应按实际空闲显存调整。每次更新采样一个
+episode，所以 `--updates 100` 只会走前 100 条任务，不会遍历全部 2,408 条。
+导航模式不加载回答
+Qwen3.5-4B，因此无需设置 `QWEN3_5_MODEL_PATH`。一次 4B 全参数 PPO 冒烟运行
+生成约 8.5 GB checkpoint 和 17 GB `training_state.pt`。当前不支持从
+`training_state.pt` 恢复优化器；重新启动新命令只会重新初始化 critic 和优化器。
 
-VLN 的 collect 暂不支持：原有一步可见性教师不适用于导航，入口会明确拒绝。
-SFT 可使用已对齐 RGB/动作的 action-only seed JSONL，格式沿用原 seed 数据。
-不要将 action chunk 的多个动作都配到同一张起始图，也不要直接加载 SimpleVLN Qwen
-checkpoint 作为 Intern-Decision（其 native encode/decision-token 接口未必兼容）。
-本阶段仅验证了模拟环境单测和原有回归测试，尚未完成真实 Habitat/模型及官方 parquet 集成运行。
+本机已验证首条 HM3D episode 的 Habitat reset/stop 和一个真实 PPO 更新，
+训练更新包含模型前向、反向传播与 checkpoint 保存。该 1 步回合奖励为 0。
+当前奖励仅在正确 stop 时给 1，未经导航 SFT 的策略可能长期拿不到成功奖励。
+parquet 的 `reference_path` 是坐标点列表，不是逐帧对齐的离散动作标签；
+若要做有效的导航 SFT，需要在仿真器中将路径转成动作并保存对应 RGB 观察。
+正式评估还需独立的 SimpleVLN 验证集，以及与目标基准对齐的相机和动作设置。

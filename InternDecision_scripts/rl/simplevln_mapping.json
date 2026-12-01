@@ -1,0 +1,10 @@
+{
+  "episode_id": "extra_info.episode_id",
+  "scene_id": "episode.scene_id",
+  "scene_path": "episode.scene_id",
+  "instruction": "episode.instruction.instruction_text",
+  "start_position": "episode.start_position",
+  "start_rotation": "episode.start_rotation",
+  "goals": "episode.goals",
+  "success_distance": "episode.goals.0.radius"
+}

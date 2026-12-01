@@ -49,6 +49,16 @@ Afterward, your [data](https://github.com/kxxxxxxxxxx/EXPRESS-Bench/tree/main/da
 	|→ express-bench.json
 ```
 
+### Local QA browser
+
+With `data/express-bench.json` and `data/episode/` available, run:
+
+```bash
+python tools/qa_browser_server.py --port 8766
+```
+
+Open `http://127.0.0.1:8766` in a browser. The table shows all 2,044 QA records by category, with RGB/depth frames, trajectory video, actions, and the complete original JSON in each row's details. Add free-text notes and comma-separated tags, click **Save**, then filter by note text, tag, or annotation status. Notes are stored in `data/qa_browser_notes.json`; **Export annotations** downloads a copy. The benchmark JSON is read-only. If port 8765 is occupied, use `--port 8766` and open the matching URL. Use `--dataset`, `--episodes`, or `--notes` to choose other local paths.
+
 ### Fine-EQA
 
 To run the Fine-EQA model, you can use the following command:
@@ -56,6 +66,16 @@ To run the Fine-EQA model, you can use the following command:
 ```
 python main.py -cf fine_eqa.yaml
 ```
+
+Run the local Qwen3.5-4B variant with a Transformers environment that supports
+`Qwen3_5ForConditionalGeneration` and a downloaded local checkpoint:
+
+```bash
+QWEN3_5_MODEL_PATH=/path/to/Qwen3.5-4B python main.py -cf fine_eqa.yaml
+```
+
+The exact 2,044-question launch environment and metrics are archived in
+[`docs/experiments/qwen35-4b-full-20261128`](https://github.com/WanyueZhang-ai/EXPRESS-Bench/tree/main/docs/experiments/qwen35-4b-full-20261128).
 
 ### Acknowledgement
 This project is built upon the [explore-eqa](https://github.com/Stanford-ILIAD/explore-eqa). We sincerely thank the authors for their excellent work and open-source contribution, which served as a solid foundation for our development.

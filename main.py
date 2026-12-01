@@ -37,7 +37,7 @@ from src.habitat import (
 from src.geom import get_cam_intr, get_scene_bnds
 from src.vlm import VLM
 from src.tsdf import TSDFPlanner
-from gpt import qwen3_vl
+from gpt import qwen3_5
 from evaluation import score
 from src.plotting import save_and_close_figure
 from Jev_scripts.online_hook import (
@@ -54,6 +54,14 @@ from InternDecision_scripts.online_hook import runtime_from_config
 from InternDecision_scripts.evidence_adapters import visible_object_summaries
 from InternDecision_scripts.runtime_policy import use_vlm_planner_perception
 from InternDecision_scripts.runtime_utils import scene_dataset_config_path
+
+
+def parse_relevant_regions(response, regions):
+    text = response.strip()
+    if text.lower().startswith("region:"):
+        text = text.split(":", 1)[1]
+    names = [part.strip() for part in text.split(",")]
+    return [regions.index(name) for name in names if name != "unknown" and name in regions]
 
 
 def main(cfg, question_indices=None, progress_path=None, append_trace=False):
@@ -87,7 +95,7 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
     qwen_device = str(intern_cfg.get("device") or cfg.vlm.get("device", "cuda:0") or "cuda:0")
 
     def _qwen_call(prompt_path, ex_prompt, img_path=None):
-        return qwen3_vl(prompt_path, ex_prompt, img_path, device=qwen_device)
+        return qwen3_5(prompt_path, ex_prompt, img_path, device=qwen_device)
 
     # Prompt
     region_prompt = "./prompt/region.txt"
@@ -266,12 +274,9 @@ def main(cfg, question_indices=None, progress_path=None, append_trace=False):
         else:
             ex_prompt = f"QUESTION: {question}\nREGION: "
             regs = _qwen_call(region_prompt, ex_prompt)
+            regs_list = parse_relevant_regions(regs, regions)
+            logging.info(f"regs: {regs}; parsed region indices: {regs_list}")
             regs = regs.split(",")
-            regs_list = []
-            for r in regs:
-                if (r != 'unknown') and (r in regions):
-                    regs_list.append(regions.index(r))
-            logging.info(f"regs: {regs}")
         result["regs_list"] = regs
         result["path"] = {}
 

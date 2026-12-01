@@ -82,6 +82,17 @@ class RLTests(unittest.TestCase):
         advantage, _ = gae([1], [0.5], [2], [False], [True], gamma=1)
         self.assertEqual(advantage, [2.5])
 
+    def test_benchmark_qa_reward_uses_answer_accuracy_grade(self):
+        from InternDecision_scripts.rl.run import benchmark_accuracy_reward
+        self.assertEqual(benchmark_accuracy_reward("0,5"), 1.0)
+        self.assertEqual(benchmark_accuracy_reward("Your mark: 0.5,3"), 0.6)
+        self.assertEqual(benchmark_accuracy_reward("0,0"), 0.0)
+
+    def test_training_environment_limits_retrieved_frames(self):
+        from InternDecision_scripts.rl.environment import HabitatTrainingEnvironment
+        env = HabitatTrainingEnvironment([{}], '.', '.', max_steps=4, retrieval_frames=1)
+        self.assertEqual(env.memory.retrieval_frames, 1)
+
     def test_real_gradients_update_policy_and_critic(self):
         import torch
         from torch import nn
@@ -149,6 +160,25 @@ class IntegrationTests(unittest.TestCase):
         (-distributions["action"].log_prob(torch.tensor(1))).backward()
         self.assertIsNotNone(backend.model.weights.grad)
         self.assertEqual(labels["action"], ["move_forward", "stop"])
+
+    def test_training_policy_enables_activation_checkpointing_when_supported(self):
+        import torch
+        from torch import nn
+        from InternDecision_scripts.rl.policy import TrainableDecisionPolicy
+
+        class Network(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.weight = nn.Parameter(torch.zeros(1))
+                self.checkpointing_enabled = False
+
+            def gradient_checkpointing_enable(self):
+                self.checkpointing_enabled = True
+
+        network = Network()
+        backend = SimpleNamespace(model=network, encode=lambda request: None)
+        TrainableDecisionPolicy(SimpleNamespace(model=SimpleNamespace(backend=backend)))
+        self.assertTrue(network.checkpointing_enabled)
 
     def test_counterfactual_restores_pose_and_does_not_change_memory(self):
         import numpy as np

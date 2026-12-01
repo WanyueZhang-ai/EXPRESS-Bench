@@ -33,7 +33,9 @@ def resolve_scene(root, task):
                   root / sid / (key + '.glb'), root / 'mp3d' / key / (key + '.glb'),
                   root / 'hm3d' / 'train' / sid / (key + '.basis.glb')]
     found = {p.resolve() for p in candidates if p.is_file() and p.suffix == '.glb'}
-    if len(found) != 1:
+    if not found:
+        raise FileNotFoundError(f'No scene asset for {sid} under {root}')
+    if len(found) > 1:
         raise ValueError(f'Expected one scene asset for {sid}; set scene_path explicitly (found {len(found)})')
     return found.pop()
 
@@ -92,13 +94,34 @@ def check_scenes(tasks, held_out):
         raise ValueError(f'Training and held-out scenes overlap: {sorted(overlap)}')
 
 
+def mapped_value(row, dotted):
+    value = row
+    for part in dotted.split('.'):
+        if isinstance(value, str):
+            value = json.loads(value)
+        if isinstance(value, dict):
+            value = value[part]
+        elif isinstance(value, list):
+            value = value[int(part)]
+        else:
+            raise ValueError(f'Cannot traverse {dotted!r} at {part!r}')
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', required=True, help='JSON list or parquet; parquet requires pyarrow')
     parser.add_argument('--mapping', required=True, help='JSON mapping canonical keys to source dotted paths')
     parser.add_argument('--holdout-tasks', required=True)
     parser.add_argument('--output', required=True)
+    parser.add_argument('--scene-root', help='Root containing scene assets')
+    parser.add_argument('--available-scenes-only', action='store_true',
+                        help='Keep only episodes with a scene GLB and matching navmesh')
+    parser.add_argument('--exclude-heldout-scenes', action='store_true',
+                        help='Drop episodes whose scenes occur in --holdout-tasks')
     args = parser.parse_args()
+    if args.available_scenes_only and not args.scene_root:
+        parser.error('--available-scenes-only requires --scene-root')
     mapping = json.loads(Path(args.mapping).read_text())
     required = {'scene_id', 'instruction', 'start_position', 'start_rotation', 'goals'}
     allowed = required | {'episode_id', 'scene_path', 'success_distance'}
@@ -113,20 +136,33 @@ def main():
     for row in rows:
         task = {'task_type': 'vln', 'split': 'train', 'source': 'simplevln'}
         for key, dotted in mapping.items():
-            value = row
-            for part in dotted.split('.'):
-                value = value[part]
-            task[key] = value
+            task[key] = mapped_value(row, dotted)
         converted.append(task)
+    held_out = load_tasks(args.holdout_tasks)
+    if args.exclude_heldout_scenes:
+        excluded = {scene_key(task[key]) for task in held_out
+                    for key in ('scene_id', 'scene_path') if task.get(key)}
+        converted = [task for task in converted if scene_key(task['scene_id']) not in excluded]
+    if args.available_scenes_only:
+        available = []
+        for task in converted:
+            try:
+                scene = resolve_scene(args.scene_root, task)
+            except FileNotFoundError:
+                continue
+            if scene.with_suffix('.navmesh').is_file():
+                available.append(task)
+        converted = available
     # Validate before publishing output, including scene isolation.
     import tempfile
     with tempfile.TemporaryDirectory() as directory:
         temp = Path(directory) / 'tasks.json'
         temp.write_text(json.dumps(converted))
         load_tasks(temp, training=True)
-    check_scenes(converted, load_tasks(args.holdout_tasks))
+    check_scenes(converted, held_out)
     with Path(args.output).open('x') as stream:
         json.dump(converted, stream, indent=2)
+    print(f'Converted {len(converted)} of {len(rows)} episodes to {args.output}')
 
 
 if __name__ == '__main__':

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EXPRESS-Bench · QA 数据浏览器</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><span class="brand-mark">E</span><span>EXPRESS-Bench <small>QA DATA BROWSER</small></span></div>
+    <a class="source-link" href="/api/notes/export">导出我的标注</a>
+  </header>
+  <main class="layout">
+    <aside class="sidebar" aria-label="问题类别">
+      <div class="sidebar-label">数据集导航</div>
+      <nav id="categories" class="category-list" aria-label="按类别筛选"></nav>
+      <div class="sidebar-note">原始 QA 保持只读。备注与标签写入本地 <code>data/qa_browser_notes.json</code>。</div>
+    </aside>
+    <section class="main-panel">
+      <div class="intro">
+        <div><p class="eyebrow">EXPRESS / EXPLORATION-AWARE EQA</p><h1>问题与轨迹，一起看清</h1><p class="intro-copy">按问题类别浏览原始问答，展开任意记录查看逐帧图像、视频、完整 actions 与 JSON 字段。</p></div>
+        <div class="summary" aria-label="数据概况"><strong id="totalCount">—</strong><span>条 QA</span><i></i><strong id="trajectoryCount">—</strong><span>条轨迹</span></div>
+      </div>
+      <div class="filters" role="search" aria-label="筛选问答">
+        <label class="filter search-field"><span>搜索问题 / 答案 / ID / 场景</span><input id="queryFilter" type="search" placeholder="输入关键词或 QA ID"></label>
+        <label class="filter note-field"><span>搜索备注和标签</span><input id="noteFilter" type="search" placeholder="筛选后期标注的信息"></label>
+        <label class="filter tag-field"><span>标签</span><select id="tagFilter"><option value="">全部标签</option></select></label>
+        <label class="check-filter"><input id="annotatedOnly" type="checkbox"><span>仅看已标注</span></label>
+      </div>
+      <div class="list-heading"><div><p class="eyebrow">QUESTION RECORDS</p><h2 id="sectionTitle">全部问题</h2></div><p id="resultCount" class="result-count" aria-live="polite">加载中…</p></div>
+      <div id="notice" class="notice" hidden role="alert"></div>
+      <div class="table-wrap"><table class="qa-table"><thead><tr><th scope="col">ID / 类别</th><th scope="col">图像</th><th scope="col">Query</th><th scope="col">Answer</th><th scope="col">Actions</th><th scope="col">我的信息</th></tr></thead><tbody id="qaBody"><tr><td colspan="6" class="empty">正在读取原始 QA…</td></tr></tbody></table></div>
+      <div class="pagination"><button id="previousPage" type="button">上一页</button><span id="pageStatus">—</span><button id="nextPage" type="button">下一页</button></div>
+    </section>
+  </main>
+</body>
+</html>

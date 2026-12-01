@@ -11,6 +11,9 @@ class TrainableDecisionPolicy(nn.Module):
         if self.backend is None or not callable(getattr(self.backend, "encode", None)):
             raise ValueError("Training requires an HF backend exposing encode(row), model and tokenizer")
         self.network = self.backend.model
+        enable_checkpointing = getattr(self.network, "gradient_checkpointing_enable", None)
+        if callable(enable_checkpointing):
+            enable_checkpointing()
         self.temperature = float(temperature)
         if self.temperature <= 0:
             raise ValueError("temperature must be positive")

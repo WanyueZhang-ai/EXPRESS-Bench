@@ -1,12 +1,14 @@
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 import numpy as np
 from InternDecision_scripts.rl.environment import HabitatTrainingEnvironment
-from InternDecision_scripts.rl.tasks import check_scenes, load_tasks, resolve_scene
+from InternDecision_scripts.rl.tasks import check_scenes, load_tasks, main as convert_tasks, resolve_scene
 
 
 class VLNTests(unittest.TestCase):
@@ -91,6 +93,77 @@ class VLNTests(unittest.TestCase):
             self.assertIn('Find the chair', text)
             self.assertNotIn('98', text)
             self.assertNotIn('goal_position', text)
+
+    def test_convert_simplevln_episode_json_and_goal_radius(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / 'source.json'
+            mapping = root / 'mapping.json'
+            holdout = root / 'holdout.json'
+            output = root / 'train.json'
+            source.write_text(json.dumps([{'episode': json.dumps({
+                'episode_id': 7, 'scene_id': 'hm3d/train/room/room.basis.glb',
+                'instruction': {'instruction_text': 'Go to the table'},
+                'start_position': [1, 2, 3], 'start_rotation': [0, 0, 0, 1],
+                'goals': [{'position': [4, 5, 6], 'radius': 0.5}],
+            })}]))
+            mapping.write_text(json.dumps({
+                'episode_id': 'episode.episode_id', 'scene_id': 'episode.scene_id',
+                'scene_path': 'episode.scene_id',
+                'instruction': 'episode.instruction.instruction_text',
+                'start_position': 'episode.start_position',
+                'start_rotation': 'episode.start_rotation',
+                'goals': 'episode.goals',
+                'success_distance': 'episode.goals.0.radius',
+            }))
+            holdout.write_text(json.dumps([{'scene_id': 'hm3d/val/other'}]))
+            argv = ['tasks', '--input', str(source), '--mapping', str(mapping),
+                    '--holdout-tasks', str(holdout), '--output', str(output)]
+            with patch.object(sys, 'argv', argv):
+                convert_tasks()
+            task = json.loads(output.read_text())[0]
+            self.assertEqual(task['instruction'], 'Go to the table')
+            self.assertEqual(task['success_distance'], 0.5)
+            self.assertEqual(task['scene_path'], 'hm3d/train/room/room.basis.glb')
+
+    def test_conversion_filters_missing_assets_and_heldout_scenes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            scene_root = root / 'scenes'
+            for name in ('keep', 'heldout'):
+                scene = scene_root / 'hm3d' / 'train' / name / f'{name}.basis.glb'
+                scene.parent.mkdir(parents=True)
+                scene.touch()
+                scene.with_suffix('.navmesh').touch()
+            rows = []
+            for name in ('keep', 'heldout', 'missing'):
+                rows.append({'episode': json.dumps({
+                    'scene_id': f'hm3d/train/{name}/{name}.basis.glb',
+                    'instruction': {'instruction_text': 'Go'},
+                    'start_position': [0, 0, 0], 'start_rotation': [0, 0, 0, 1],
+                    'goals': [{'position': [1, 0, 0], 'radius': 0.5}],
+                })})
+            source = root / 'source.json'
+            mapping = root / 'mapping.json'
+            holdout = root / 'holdout.json'
+            output = root / 'train.json'
+            source.write_text(json.dumps(rows))
+            mapping.write_text(json.dumps({
+                'scene_id': 'episode.scene_id',
+                'instruction': 'episode.instruction.instruction_text',
+                'start_position': 'episode.start_position',
+                'start_rotation': 'episode.start_rotation', 'goals': 'episode.goals',
+            }))
+            holdout.write_text(json.dumps([{'scene_id': 'hm3d/val/heldout'}]))
+            argv = ['tasks', '--input', str(source), '--mapping', str(mapping),
+                    '--holdout-tasks', str(holdout), '--output', str(output),
+                    '--scene-root', str(scene_root), '--available-scenes-only',
+                    '--exclude-heldout-scenes']
+            with patch.object(sys, 'argv', argv):
+                convert_tasks()
+            tasks = json.loads(output.read_text())
+            self.assertEqual([task['scene_id'] for task in tasks],
+                             ['hm3d/train/keep/keep.basis.glb'])
 
 
 if __name__ == '__main__':
