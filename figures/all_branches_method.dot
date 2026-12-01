@@ -1,0 +1,102 @@
+// EXPRESS-Bench method map: all implemented execution configurations.
+// Render: neato -n2 -Tsvg/-Tpdf/-Tpng all_branches_method.dot
+digraph AllBranches {
+  graph [layout=neato, overlap=true, splines=polyline, outputorder=edgesfirst,
+         bgcolor="white", pad="0.24", margin="0", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", penwidth=1.5, margin="0.11,0.10",
+        fontname="DejaVu Sans", fontsize=18, fontcolor="#14263D"];
+  edge [color="#52677C", penwidth=2.0, arrowsize=0.8,
+        fontname="DejaVu Sans", fontsize=15, fontcolor="#52677C"];
+
+  title [pos="585,820!", pin=true, shape=plain, style="", fontsize=29,
+         fontcolor="#15263D", label=<<B>EXPRESS-Bench: all execution branches</B>>];
+  sub [pos="585,786!", pin=true, shape=plain, style="", fontsize=16,
+       fontcolor="#61748A", label="One configuration per run · Shared episode input and evaluation contract"];
+
+  episode [pos="239,709!", pin=true, width=3.12, height=0.95,
+           fillcolor="#F2F5F8", color="#889DB0",
+           label=<<B>EXPRESS-Bench episode</B><BR/><FONT POINT-SIZE="16">Question · HM3D scene · start pose</FONT>>];
+  habitat [pos="589,709!", pin=true, width=3.12, height=0.95,
+           fillcolor="#E9F2FA", color="#688FB3",
+           label=<<B>Habitat observation</B><BR/><FONT POINT-SIZE="16">RGB-D · pose · online history</FONT>>];
+  guard [pos="939,709!", pin=true, width=3.12, height=0.95,
+         fillcolor="#F8FAFC", color="#A3B0BD",
+         label=<<B>Configuration switch</B><BR/><FONT POINT-SIZE="16">Select one branch below per run</FONT>>];
+  episode -> habitat [tailport=e, headport=w];
+  habitat -> guard [tailport=e, headport=w];
+
+  ehead [pos="394,643!", pin=true, shape=plain, style="", fontsize=16, fontcolor="#536B80", label=<<B>EVIDENCE</B>>];
+  dhead [pos="656,643!", pin=true, shape=plain, style="", fontsize=16, fontcolor="#536B80", label=<<B>DECISION</B>>];
+  xhead [pos="918,643!", pin=true, shape=plain, style="", fontsize=16, fontcolor="#536B80", label=<<B>EXECUTION</B>>];
+
+  baseline [pos="130,557!", pin=true, width=2.45, height=1.23,
+            fillcolor="#DDEAF7", color="#5588B8",
+            label=<<B>01  Fine-EQA</B><BR/><FONT POINT-SIZE="16">original baseline</FONT>>];
+  b_ev [pos="394,557!", pin=true, width=3.02, height=1.23,
+        fillcolor="#F0F6FB", color="#8BB0CF",
+        label=<<B>VLM + TSDF</B><BR/><FONT POINT-SIZE="16">Question-relevant regions<BR/>Semantic / geometry map</FONT>>];
+  b_dec [pos="656,557!", pin=true, width=3.02, height=1.23,
+         fillcolor="#F0F6FB", color="#8BB0CF",
+         label=<<B>Fine-EQA planner</B><BR/><FONT POINT-SIZE="16">VLM stop check<BR/>Choose GOE or FBE</FONT>>];
+  b_ex [pos="918,557!", pin=true, width=3.02, height=1.23,
+        fillcolor="#F0F6FB", color="#8BB0CF",
+        label=<<B>GOE / FBE navigation</B><BR/><FONT POINT-SIZE="16">Region or frontier target<BR/>PathFinder route</FONT>>];
+  baseline -> b_ev [tailport=e, headport=w, color="#5588B8"];
+  b_ev -> b_dec [tailport=e, headport=w, color="#5588B8"];
+  b_dec -> b_ex [tailport=e, headport=w, color="#5588B8"];
+
+  jev [pos="130,431!", pin=true, width=2.45, height=1.28,
+       fillcolor="#DDF1EF", color="#428D87",
+       label=<<B>02  Jev router</B><BR/><FONT POINT-SIZE="16">fair / oracle*</FONT>>];
+  j_ev [pos="394,431!", pin=true, width=3.02, height=1.28,
+        fillcolor="#EEF8F6", color="#77AAA5",
+        label=<<B>Fine-EQA state</B><BR/><FONT POINT-SIZE="16">fair: online VLM + TSDF<BR/>oracle*: visible semantics</FONT>>];
+  j_dec [pos="656,431!", pin=true, width=3.02, height=1.28,
+         fillcolor="#EEF8F6", color="#77AAA5",
+         label=<<B>Jev typed router</B><BR/><FONT POINT-SIZE="16">STOP / GOE / FBE<BR/>Validate mode + target</FONT>>];
+  j_ex [pos="918,431!", pin=true, width=3.02, height=1.28,
+        fillcolor="#EEF8F6", color="#77AAA5",
+        label=<<B>Legacy executor</B><BR/><FONT POINT-SIZE="16">GOE / FBE target<BR/>Safe fallback to baseline</FONT>>];
+  jev -> j_ev [tailport=e, headport=w, color="#428D87"];
+  j_ev -> j_dec [tailport=e, headport=w, color="#428D87"];
+  j_dec -> j_ex [tailport=e, headport=w, color="#428D87"];
+
+  intern [pos="130,281!", pin=true, width=2.45, height=1.66,
+          fillcolor="#EBE3F8", color="#8164B1",
+          label=<<B>03  Intern-Decision</B><BR/><FONT POINT-SIZE="16">planner + direct</FONT>>];
+  i_ev [pos="394,281!", pin=true, width=3.02, height=1.66,
+        fillcolor="#F5F1FB", color="#A28CC7",
+        label=<<B>Four input variants</B><BR/><FONT POINT-SIZE="16">Planner: VLM state / RGB /<BR/>visible objects*<BR/>Direct: current RGB</FONT>>];
+  i_dec [pos="656,281!", pin=true, width=3.02, height=1.66,
+         fillcolor="#F5F1FB", color="#A28CC7",
+         label=<<B>Structured choice</B><BR/><FONT POINT-SIZE="16">Planner: STOP / mode / target<BR/>Direct: STOP / action<BR/>Validate response + fallback</FONT>>];
+  i_ex [pos="918,281!", pin=true, width=3.02, height=1.66,
+        fillcolor="#F5F1FB", color="#A28CC7",
+        label=<<B>Two action paths</B><BR/><FONT POINT-SIZE="16">Planner: GOE / FBE executor<BR/>Direct: one Habitat step<BR/>forward / left / right</FONT>>];
+  intern -> i_ev [tailport=e, headport=w, color="#8164B1"];
+  i_ev -> i_dec [tailport=e, headport=w, color="#8164B1"];
+  i_dec -> i_ex [tailport=e, headport=w, color="#8164B1"];
+
+  active [pos="130,116!", pin=true, width=2.45, height=1.66,
+          fillcolor="#FAE9D8", color="#CE8651",
+          label=<<B>04  Evidence-aware</B><BR/><FONT POINT-SIZE="16">active perception</FONT>>];
+  a_ev [pos="394,116!", pin=true, width=3.02, height=1.66,
+        fillcolor="#FFF6EC", color="#DAA472",
+        label=<<B>RGB history + geometry</B><BR/><FONT POINT-SIZE="16">Current / key-frame RGB<BR/>TSDF frontiers + revisits<BR/>≤7 reachable candidates</FONT>>];
+  a_dec [pos="656,116!", pin=true, width=3.02, height=1.66,
+         fillcolor="#FFF6EC", color="#DAA472",
+         label=<<B>One forward / step</B><BR/><FONT POINT-SIZE="16">Verifier · Valueᵢ · Costᵢ<BR/>Local utility policy<BR/>STOP / EXPLORE</FONT>>];
+  a_ex [pos="918,116!", pin=true, width=3.02, height=1.66,
+        fillcolor="#FFF6EC", color="#DAA472",
+        label=<<B>Geometry-only waypoint</B><BR/><FONT POINT-SIZE="16">PathFinder reachable route<BR/>Bounded pose placement<BR/>No semantic sensor</FONT>>];
+  active -> a_ev [tailport=e, headport=w, color="#CE8651"];
+  a_ev -> a_dec [tailport=e, headport=w, color="#CE8651"];
+  a_dec -> a_ex [tailport=e, headport=w, color="#CE8651"];
+
+  foot [pos="524,-18!", pin=true, shape=plain, style="", fontsize=15,
+        fontcolor="#5E7287",
+        label="EXPLORE → next Habitat view    |    STOP → answer    |    * Privileged current-FOV semantic input"];
+  output [pos="585,-79!", pin=true, width=13.5, height=0.84,
+          fillcolor="#F2F5F8", color="#8E9EAE",
+          label=<<B>Shared downstream:</B><FONT POINT-SIZE="16">  Qwen-VL answer by default (optional finite-choice Intern answer)  →  EAC with gold answer  →  C · C* · E_path · d_T</FONT>>];
+}

@@ -1,0 +1,17 @@
+Use case: infographic-diagram
+Asset type: publication method overview for a computer vision / embodied AI paper
+Primary request: Create a highly readable scientific workflow infographic showing ALL implemented EXPRESS-Bench execution branches. Wide 16:9 landscape, white background, clean flat vector-like graphics, no photorealism. Use four spacious horizontal swimlanes and large dark text. Make arrows and groupings extremely clear at printed paper size. No decorative clutter, no watermark.
+
+Top shared input: "EXPRESS-Bench episode" with "Question + HM3D scene + start pose", leading to "Habitat RGB-D observation". Exploration branches loop back to the next observation.
+
+Lane 1, blue, exact title "Fine-EQA baseline": "VLM perception + TSDF" → "GOE / FBE exploration" → "STOP or navigate".
+
+Lane 2, teal, exact title "Jev router": common VLM/TSDF state and candidates → two small alternative chips "fair: online state" and "oracle: visible semantics" → "STOP / GOE / FBE". Oracle is a privileged current-field-of-view semantic input, not a full scene graph.
+
+Lane 3, violet, exact title "Intern-Decision-4B": three alternative evidence chips "VLM state", "current RGB", "visible objects" feed a "planner choice: STOP / GOE / FBE" box. A separate fourth chip "RGB direct actions" feeds "forward / left / right / stop" and bypasses planner candidates. Visible objects uses current semantic-sensor objects only.
+
+Lane 4, orange, exact title "Evidence-aware active perception": "RGB + bounded key frames" and "TSDF geometry" → "frontiers + observed viewpoints" → "one structured forward: Verifier, Value, Cost" → "utility policy: STOP / EXPLORE" → bounded PathFinder waypoint; loop to next observation. Do not imply learned neural heads or a semantic sensor in this lane.
+
+At bottom, one common output band: "Answer generation" (Qwen-VL by default; optional finite-choice Intern answer in the legacy Intern branch) → "EAC evaluation" → "C, C*, E_path, d_T". The gold answer enters at evaluation only, never the exploration decision.
+
+Typography and layout: Use a clear sans-serif font, strong hierarchy, short labels, ample whitespace, 8-point equivalent minimum at two-column paper width, no overlapping boxes or arrows. The four lane titles must be easy to scan. Keep all spelling and capitalization exact. If the exact text cannot fit, leave a clean blank label area instead of inventing or misspelling text. Use subtle simple icons: camera, map, decision diamond, waypoint, answer bubble. Colors should be color-blind friendly and print well in grayscale.

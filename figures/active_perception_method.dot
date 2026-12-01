@@ -1,0 +1,72 @@
+// Publication figure for the implemented evidence-aware active-perception runner.
+// Regenerate with: neato -n2 -Tsvg/-Tpdf/-Tpng active_perception_method.dot
+digraph ActivePerception {
+  graph [layout=neato, overlap=true, splines=polyline, outputorder=edgesfirst,
+         bgcolor="white", pad="0.28", margin="0", fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", penwidth=1.7, margin="0.13,0.12",
+        fontname="DejaVu Sans", fontsize=18, fontcolor="#18283E"];
+  edge [color="#53687D", penwidth=2.0, arrowsize=0.85,
+        fontname="DejaVu Sans", fontsize=16, fontcolor="#40546A"];
+
+  title [pos="653,662!", pin=true, width=13.7, height=0.62,
+         shape=plain, fontcolor="#14263D", fontsize=31,
+         label=<<B>EXPRESS-Bench: evidence-aware active perception</B>>];
+  subtitle [pos="653,622!", pin=true, width=13.0, height=0.28,
+            shape=plain, fontcolor="#62748A", fontsize=16,
+            label="Question-conditioned exploration, grounded answering, and benchmark evaluation"];
+
+  input [pos="105,425!", pin=true, width=2.55, height=1.45,
+         fillcolor="#F2F5F9", color="#91A2B3",
+         label=<<B>Benchmark episode</B><BR/><FONT POINT-SIZE="16">Question · start pose<BR/>HM3D scene</FONT>>];
+  sim [pos="335,425!", pin=true, width=2.65, height=1.45,
+       fillcolor="#EAF4FB", color="#6C9CC0",
+       label=<<B>Habitat observation</B><BR/><FONT POINT-SIZE="16">Current RGB-D view<BR/>Agent pose</FONT>>];
+
+  memory [pos="583,525!", pin=true, width=2.75, height=1.48,
+          fillcolor="#EAF7F5", color="#5B9F98",
+          label=<<B>Visual evidence memory</B><BR/><FONT POINT-SIZE="16">Current RGB + key frames<BR/>Actions · novelty · progress</FONT>>];
+  geometry [pos="583,326!", pin=true, width=2.75, height=1.48,
+            fillcolor="#EAF4FB", color="#6C9CC0",
+            label=<<B>TSDF geometry</B><BR/><FONT POINT-SIZE="16">Depth fusion · free space<BR/>Observed / unknown map</FONT>>];
+  proposals [pos="823,326!", pin=true, width=2.85, height=1.63,
+             fillcolor="#E9F3FA", color="#6C9CC0",
+             label=<<B>Executable candidates</B><BR/><FONT POINT-SIZE="16">Frontiers (FBE)<BR/>Observed viewpoints (GOE)<BR/>PathFinder reachability</FONT>>];
+  model [pos="823,525!", pin=true, width=2.85, height=1.63,
+         fillcolor="#F0EDFA", color="#8472B0",
+         label=<<B>Intern-Decision-4B</B><BR/><FONT POINT-SIZE="16">One structured forward / step<BR/>Verifier + Valueᵢ + Costᵢ<BR/>≤7 candidates · ≤15 fields</FONT>>];
+
+  policy [pos="1075,425!", pin=true, width=2.85, height=1.78,
+          fillcolor="#FFF2E6", color="#D99156",
+          label=<<B>Local decision policy</B><BR/><FONT POINT-SIZE="16">Uᵢ = Valueᵢ − λ Costᵢ + η Noveltyᵢ<BR/>STOP if evidence sufficient,<BR/>budget/no progress, or low gain</FONT>>];
+  navigation [pos="1075,205!", pin=true, width=2.85, height=1.54,
+              fillcolor="#FFF6ED", color="#D99156",
+              label=<<B>EXPLORE</B><BR/><FONT POINT-SIZE="16">Best valid candidate<BR/>PathFinder bounded waypoint<BR/>Habitat pose placement</FONT>>];
+  answer [pos="1318,425!", pin=true, width=2.55, height=1.48,
+          fillcolor="#EAF7F0", color="#62A17D",
+          label=<<B>STOP → answer</B><BR/><FONT POINT-SIZE="16">Qwen-VL on current<BR/>and key-frame RGB</FONT>>];
+  evaluate [pos="1318,205!", pin=true, width=2.55, height=1.60,
+            fillcolor="#F1F5F8", color="#91A2B3",
+            label=<<B>Evaluate</B><BR/><FONT POINT-SIZE="16">EAC: answer + grounding<BR/>C · C* · Eₚₐₜₕ · dₜ<BR/>Gold answer enters here</FONT>>];
+
+  input -> sim [tailport=e, headport=w];
+  sim -> memory [tailport=ne, headport=w, color="#3D8F8B"];
+  sim -> geometry [tailport=se, headport=w, color="#5F92B6"];
+  memory -> model [tailport=e, headport=w, color="#3D8F8B"];
+  geometry -> proposals [tailport=e, headport=w, color="#5F92B6"];
+  proposals -> model [tailport=n, headport=s, color="#6A8DAC"];
+  model -> policy [tailport=e, headport=nw, color="#7966AC"];
+  policy -> answer [tailport=e, headport=w, color="#4E9D73", label="stop"];
+  policy -> navigation [tailport=s, headport=n, color="#CC834C", label="explore"];
+  answer -> evaluate [tailport=s, headport=n, color="#4E9D73"];
+
+  // The return path is routed below the online pipeline so the loop remains legible.
+  turn1 [pos="1075,73!", pin=true, shape=point, width=0.01, height=0.01, style=invis];
+  turn2 [pos="335,73!", pin=true, shape=point, width=0.01, height=0.01, style=invis];
+  navigation -> turn1 [tailport=s, arrowhead=none, color="#CC834C"];
+  turn1 -> turn2 [arrowhead=none, color="#CC834C", label="next observation + updated memory / map"];
+  turn2 -> sim [headport=s, color="#CC834C"];
+
+  note [pos="720,137!", pin=true, shape=plain, width=5.75, height=0.3,
+        fontsize=15, fontcolor="#65768A",
+        label="Online policy sees RGB, history, and geometry only; no semantic sensor or gold answer."];
+}
