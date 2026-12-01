@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-11-22T20:35:22.819800+00:00",
+  "repo": "/ssd/wyzhang/EXPRESS-Bench",
+  "git_head": "c01d5b3f78042b74f0f2af9d3c9ae53e0f038b2c",
+  "benchmark_sha256": "977ced67fe7b72462745e7de5c52aeff0e6128dd1f8f85d14596953c95d3c59e",
+  "base_checkpoint": "/ssd/wyzhang/all_models/Intern-Decision-4B",
+  "trained_checkpoint": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-eac-v2/checkpoint",
+  "qa_metric": "EXPRESS evaluation.py C_star_avg: mean of Qwen EAC accuracy score / 5 * 100",
+  "baseline_output": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-harness-baseline-20261123",
+  "trained_output": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after",
+  "training_output": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-eac-v2",
+  "train20_source": "EXPRESS-Bench entries outside first 100, 20 scene-disjoint tasks; not official independent training split",
+  "training_horizon": 4,
+  "gpu_plan": {
+    "baseline_evaluation": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "ppo_actor": 6,
+    "ppo_answer": 7,
+    "trained_evaluation": "all available after training"
+  },
+  "failed_initial_training": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train",
+  "memory_fix": "InternDecision_scripts/rl/policy.py enables HF gradient checkpointing; initial 4-step update exceeded H100 80GB before checkpointing",
+  "failed_gc_training": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-gc",
+  "training_retrieval_frames": 1,
+  "evaluation_retrieval_frames": 8,
+  "preliminary_exact_match_training": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-frame1",
+  "training_reward_mode": "benchmark_accuracy: Qwen EAC answer accuracy grade / 5, using final RGB frame",
+  "failed_eac_training": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-eac"
+}

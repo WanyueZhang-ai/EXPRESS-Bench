@@ -1,0 +1,14 @@
+{
+  "phase": "ppo",
+  "checkpoint": "/ssd/wyzhang/all_models/Intern-Decision-4B",
+  "tasks": "/ssd/wyzhang/EXPRESS-Bench-runs/simplevln-hm3d-train.json",
+  "scene_root": "/ssd/wyzhang/EXPRESS-Bench/data",
+  "holdout_tasks": "data/express-bench.json",
+  "output": "/ssd/wyzhang/EXPRESS-Bench-runs/simplevln-ppo-run1",
+  "device": "cuda:0",
+  "answer_device": "cuda:1",
+  "updates": 2408,
+  "max_steps": 64,
+  "seed_data": null,
+  "seed": 42
+}

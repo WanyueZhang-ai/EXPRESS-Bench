@@ -1,0 +1,22 @@
+{
+  "cfg_file": "/ssd/wyzhang/EXPRESS-Bench/InternDecision_scripts/config_harness.yaml",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "metrics": {
+    "C_avg": 28.5,
+    "C_star_avg": 67.6,
+    "E_path": 28.5,
+    "d_T_avg": 6.759439716935158
+  },
+  "result_count": 100,
+  "schema_version": 1,
+  "total_questions": 100,
+  "trace_count": 230,
+  "worker_count": 6
+}

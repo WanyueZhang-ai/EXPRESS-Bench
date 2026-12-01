@@ -1,0 +1,12 @@
+{
+  "protocol": "full original harness; 16 workers on eight GPUs",
+  "cfg_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/harness-trained.yaml",
+  "result_count": 100,
+  "metrics": {
+    "C_avg": 24.7,
+    "C_star_avg": 64.4,
+    "E_path": 23.824264717736934,
+    "d_T_avg": 7.080850546360016
+  },
+  "original_saved_count": 20
+}

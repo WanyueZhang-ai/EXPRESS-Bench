@@ -1,0 +1,90 @@
+{
+  "source": "intern-modes-expanded-analysis.html, first comparison table",
+  "scope": "Historical local 2044-question runs with original model/scoring conditions; source run pickles and visual artifacts remain local",
+  "rows": [
+    {
+      "id": "qwen3_vl_baseline",
+      "label": "Qwen baseline",
+      "result_count": 2044,
+      "strict_accuracy_percent": 57.53,
+      "C": 51.72,
+      "C_star": 73.32,
+      "E_path": 27.11,
+      "d_T": 5.52,
+      "d_T_finite_count": 2009,
+      "NPL": 0.436
+    },
+    {
+      "id": "jev_fair",
+      "label": "JEV fair · 8 GPU",
+      "result_count": 2044,
+      "strict_accuracy_percent": 47.95,
+      "C": 27.73,
+      "C_star": 67.01,
+      "E_path": 4.17,
+      "d_T": 6.27,
+      "d_T_finite_count": 1977,
+      "NPL": 0.116
+    },
+    {
+      "id": "jev_semantic_oracle",
+      "label": "JEV semantic oracle · 8 GPU",
+      "result_count": 2044,
+      "strict_accuracy_percent": 46.97,
+      "C": 26.52,
+      "C_star": 66.13,
+      "E_path": 2.81,
+      "d_T": 6.58,
+      "d_T_finite_count": 1975,
+      "NPL": 0.104
+    },
+    {
+      "id": "intern_decision_image",
+      "label": "Intern · decision_image",
+      "result_count": 2044,
+      "strict_accuracy_percent": 59.64,
+      "C": 48.47,
+      "C_star": 74.08,
+      "E_path": 11.02,
+      "d_T": 6.12,
+      "d_T_finite_count": 1989,
+      "NPL": 0.184
+    },
+    {
+      "id": "intern_vlm_state",
+      "label": "Intern · vlm_state",
+      "result_count": 2044,
+      "strict_accuracy_percent": 54.5,
+      "C": 39.3,
+      "C_star": 70.3,
+      "E_path": 15.46,
+      "d_T": 6.7,
+      "d_T_finite_count": 2001,
+      "NPL": 0.394
+    },
+    {
+      "id": "intern_decision_objects",
+      "label": "Intern · decision_objects",
+      "result_count": 2044,
+      "strict_accuracy_percent": 49.95,
+      "C": 32.94,
+      "C_star": 66.76,
+      "E_path": 2.89,
+      "d_T": 7.02,
+      "d_T_finite_count": 1985,
+      "NPL": 0.069
+    },
+    {
+      "id": "intern_direct_actions",
+      "label": "Intern · direct_actions",
+      "result_count": 2044,
+      "strict_accuracy_percent": 53.28,
+      "C": 33.6,
+      "C_star": 70.08,
+      "E_path": 32.04,
+      "d_T": 7.15,
+      "d_T_finite_count": 2044,
+      "NPL": 0.937
+    }
+  ]
+}

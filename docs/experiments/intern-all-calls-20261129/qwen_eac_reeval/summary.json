@@ -1,0 +1,29 @@
+{
+  "source_results": "/ssd/wyzhang/EXPRESS-Bench-runs/intern-all-calls-20261129/results.pkl",
+  "source_results_sha256": "eea9467af66dd178dcf0c8b1a1fcb3095219c35115866bc2b48c4f1857ee45ec",
+  "scoring_model": "/ssd/wyzhang/all_models/Qwen3.5-4B",
+  "scoring_prompt": "/ssd/wyzhang/.config/superpowers/worktrees/EXPRESS-Bench/intern-all-backends-20261129/prompt/evaluation.txt",
+  "scoring_prompt_sha256": "ba446f872e2831dc50a7b0be687229a051a935446217fca24beb2f6ca65a75de",
+  "result_count": 2044,
+  "worker_count": 7,
+  "repeated_think_marker_count": 1,
+  "accuracy_histogram": {
+    "0": 4,
+    "1": 770,
+    "2": 214,
+    "3": 16,
+    "4": 13,
+    "5": 1027
+  },
+  "grounding_histogram": {
+    "0.0": 849,
+    "0.5": 1,
+    "1.0": 1194
+  },
+  "metrics": {
+    "C_avg": 52.68590998043053,
+    "C_star_avg": 62.945205479452056,
+    "E_path": 32.00850205075985,
+    "d_T_avg": 5.738235321283845
+  }
+}

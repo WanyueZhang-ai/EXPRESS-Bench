@@ -1,0 +1,604 @@
+{
+  "0": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/0/result.pkl"
+    ],
+    "helper": []
+  },
+  "1": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/1/result.pkl"
+    ],
+    "helper": []
+  },
+  "2": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/2/result.pkl"
+    ],
+    "helper": []
+  },
+  "3": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/3/result.pkl"
+    ],
+    "helper": []
+  },
+  "4": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_00/4/result.pkl"
+    ],
+    "helper": []
+  },
+  "5": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_01/5/result.pkl"
+    ],
+    "helper": []
+  },
+  "6": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_02/6/result.pkl"
+    ],
+    "helper": []
+  },
+  "7": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_03/7/result.pkl"
+    ],
+    "helper": []
+  },
+  "8": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_04/8/result.pkl"
+    ],
+    "helper": []
+  },
+  "9": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_05/9/result.pkl"
+    ],
+    "helper": []
+  },
+  "10": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_06/10/result.pkl"
+    ],
+    "helper": []
+  },
+  "11": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_07/11/result.pkl"
+    ],
+    "helper": []
+  },
+  "12": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_08/12/result.pkl"
+    ],
+    "helper": []
+  },
+  "13": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/13/result.pkl"
+    ],
+    "helper": []
+  },
+  "14": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/14/result.pkl"
+    ],
+    "helper": []
+  },
+  "15": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_09/15/result.pkl"
+    ],
+    "helper": []
+  },
+  "16": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_10/16/result.pkl"
+    ],
+    "helper": []
+  },
+  "17": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_11/17/result.pkl"
+    ],
+    "helper": []
+  },
+  "18": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_12/18/result.pkl"
+    ],
+    "helper": []
+  },
+  "19": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_13/19/result.pkl"
+    ],
+    "helper": []
+  },
+  "20": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_14/20/result.pkl"
+    ],
+    "helper": []
+  },
+  "21": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_15/21/result.pkl"
+    ],
+    "helper": []
+  },
+  "22": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_00/22/result.pkl"
+    ],
+    "helper": []
+  },
+  "23": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_01/23/result.pkl"
+    ],
+    "helper": []
+  },
+  "24": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_02/24/result.pkl"
+    ],
+    "helper": []
+  },
+  "25": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_03/25/result.pkl"
+    ],
+    "helper": []
+  },
+  "26": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/26/result.pkl"
+    ],
+    "helper": []
+  },
+  "27": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/27/result.pkl"
+    ],
+    "helper": []
+  },
+  "28": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_04/28/result.pkl"
+    ],
+    "helper": []
+  },
+  "29": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_05/29/result.pkl"
+    ],
+    "helper": []
+  },
+  "30": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_06/30/result.pkl"
+    ],
+    "helper": []
+  },
+  "31": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_07/31/result.pkl"
+    ],
+    "helper": []
+  },
+  "32": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_08/32/result.pkl"
+    ],
+    "helper": []
+  },
+  "33": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_09/33/result.pkl"
+    ],
+    "helper": []
+  },
+  "34": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_10/34/result.pkl"
+    ],
+    "helper": []
+  },
+  "35": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_11/35/result.pkl"
+    ],
+    "helper": []
+  },
+  "36": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_12/36/result.pkl"
+    ],
+    "helper": []
+  },
+  "37": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_13/37/result.pkl"
+    ],
+    "helper": []
+  },
+  "38": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_14/38/result.pkl"
+    ],
+    "helper": []
+  },
+  "39": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/39/result.pkl"
+    ],
+    "helper": []
+  },
+  "40": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/40/result.pkl"
+    ],
+    "helper": []
+  },
+  "41": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/41/result.pkl"
+    ],
+    "helper": []
+  },
+  "42": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_15/42/result.pkl"
+    ],
+    "helper": []
+  },
+  "43": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_00/43/result.pkl"
+    ],
+    "helper": []
+  },
+  "44": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_01/44/result.pkl"
+    ],
+    "helper": []
+  },
+  "45": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_02/45/result.pkl"
+    ],
+    "helper": []
+  },
+  "46": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_03/46/result.pkl"
+    ],
+    "helper": []
+  },
+  "47": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_04/47/result.pkl"
+    ],
+    "helper": []
+  },
+  "48": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_05/48/result.pkl"
+    ],
+    "helper": []
+  },
+  "49": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_06/49/result.pkl"
+    ],
+    "helper": []
+  },
+  "50": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_07/50/result.pkl"
+    ],
+    "helper": []
+  },
+  "51": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_08/51/result.pkl"
+    ],
+    "helper": []
+  },
+  "52": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/52/result.pkl"
+    ],
+    "helper": []
+  },
+  "53": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_09/53/result.pkl"
+    ],
+    "helper": []
+  },
+  "54": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_10/54/result.pkl"
+    ],
+    "helper": []
+  },
+  "55": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_11/55/result.pkl"
+    ],
+    "helper": []
+  },
+  "56": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_12/56/result.pkl"
+    ],
+    "helper": []
+  },
+  "57": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_13/57/result.pkl"
+    ],
+    "helper": []
+  },
+  "58": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_14/58/result.pkl"
+    ],
+    "helper": []
+  },
+  "59": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_15/59/result.pkl"
+    ],
+    "helper": []
+  },
+  "60": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_00/60/result.pkl"
+    ],
+    "helper": []
+  },
+  "61": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_01/61/result.pkl"
+    ],
+    "helper": []
+  },
+  "62": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_02/62/result.pkl"
+    ],
+    "helper": []
+  },
+  "63": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_03/63/result.pkl"
+    ],
+    "helper": []
+  },
+  "64": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/64/result.pkl"
+    ],
+    "helper": []
+  },
+  "65": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/65/result.pkl"
+    ],
+    "helper": []
+  },
+  "66": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_04/66/result.pkl"
+    ],
+    "helper": []
+  },
+  "67": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q67/67/result.pkl"
+    ]
+  },
+  "68": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_06/68/result.pkl"
+    ],
+    "helper": []
+  },
+  "69": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_07/69/result.pkl"
+    ],
+    "helper": []
+  },
+  "70": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_08/70/result.pkl"
+    ],
+    "helper": []
+  },
+  "71": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_09/71/result.pkl"
+    ],
+    "helper": []
+  },
+  "72": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q72/72/result.pkl"
+    ]
+  },
+  "73": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_11/73/result.pkl"
+    ],
+    "helper": []
+  },
+  "74": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_12/74/result.pkl"
+    ],
+    "helper": []
+  },
+  "75": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_13/75/result.pkl"
+    ],
+    "helper": []
+  },
+  "76": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/76/result.pkl"
+    ],
+    "helper": []
+  },
+  "77": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/77/result.pkl"
+    ],
+    "helper": []
+  },
+  "78": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_14/78/result.pkl"
+    ],
+    "helper": []
+  },
+  "79": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_15/79/result.pkl"
+    ],
+    "helper": []
+  },
+  "80": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_00/80/result.pkl"
+    ],
+    "helper": []
+  },
+  "81": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q81/81/result.pkl"
+    ]
+  },
+  "82": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_02/82/result.pkl"
+    ],
+    "helper": []
+  },
+  "83": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_03/83/result.pkl"
+    ],
+    "helper": []
+  },
+  "84": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_04/84/result.pkl"
+    ],
+    "helper": []
+  },
+  "85": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q85/85/result.pkl"
+    ]
+  },
+  "86": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_06/86/result.pkl"
+    ],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q86/86/result.pkl"
+    ]
+  },
+  "87": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_07/87/result.pkl"
+    ],
+    "helper": []
+  },
+  "88": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/88/result.pkl"
+    ],
+    "helper": []
+  },
+  "89": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/89/result.pkl"
+    ],
+    "helper": []
+  },
+  "90": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/90/result.pkl"
+    ],
+    "helper": []
+  },
+  "91": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_16/91/result.pkl"
+    ],
+    "helper": []
+  },
+  "92": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_08/92/result.pkl"
+    ],
+    "helper": []
+  },
+  "93": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_09/93/result.pkl"
+    ],
+    "helper": []
+  },
+  "94": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q94/94/result.pkl"
+    ]
+  },
+  "95": {
+    "main": [],
+    "helper": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-help/q95/95/result.pkl"
+    ]
+  },
+  "96": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_12/96/result.pkl"
+    ],
+    "helper": []
+  },
+  "97": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_13/97/result.pkl"
+    ],
+    "helper": []
+  },
+  "98": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_14/98/result.pkl"
+    ],
+    "helper": []
+  },
+  "99": {
+    "main": [
+      "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/after-fast/shards/worker_15/99/result.pkl"
+    ],
+    "helper": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "cfg_file": "/ssd/wyzhang/.config/superpowers/worktrees/EXPRESS-Bench/intern-all-backends-20261129/InternDecision_scripts/config_intern_full_generate_qa.yaml",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "metrics": {
+    "C_avg": 44.33463796477495,
+    "C_star_avg": 53.51272015655577,
+    "E_path": 28.245111700226992,
+    "d_T_avg": 5.724236356695572
+  },
+  "result_count": 2044,
+  "schema_version": 1,
+  "total_questions": 2044,
+  "trace_count": 0,
+  "worker_count": 7
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "protocol": "Fine-EQA original Prismatic/TSDF navigation, Intern room+stop+EAC, Qwen3.5-4B final QA, all 2044 EXPRESS questions",
+  "variants": {
+    "launched": "InternDecision_scripts/config_intern_full_qwen_qa.yaml",
+    "prepared": "InternDecision_scripts/config_intern_full_generate_qa.yaml"
+  },
+  "repo_worktree": "/ssd/wyzhang/.config/superpowers/worktrees/EXPRESS-Bench/intern-all-backends-20261129",
+  "git_commit": "f98053ade36acabd0bee9ce8d9f43b65c4f0906f",
+  "model_paths": {
+    "intern_decision": "/ssd/wyzhang/all_models/Intern-Decision-4B",
+    "qwen_qa": "/ssd/wyzhang/all_models/Qwen3.5-4B",
+    "prismatic": "/ssd/wyzhang/all_models/EXPRESSS_models/prismatic-vlms/prism-dinosiglip+7b"
+  },
+  "model_config_sha256": {
+    "intern_decision": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "qwen_qa": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "prismatic": "24947ceb3e2ef39fcbfdecf705a815fd22b1d283ba0fba4a664df02db03833ae"
+  },
+  "file_sha256": {
+    "main.py": "05f1f967f3d58c6fff8398c541080665dc3bb60a6f06dec574e235d2056f29f7",
+    "gpt.py": "c6c97111ab4464413f0ad1ad72aea60ebe1e04d74876c55e63d9d812638c7ea6",
+    "evaluation.py": "9e0e2e89efcff9e7f43a31470f21f850ce1937807f1fadafb2c6cf599d8a8c4a",
+    "fine_eqa.yaml": "408ba326c773dbf5c107ce5c23465c5c62e4fdcf5860dfbc115f1511b0617a6d",
+    "InternDecision_scripts/full_call_backend.py": "86c6bfb2c95920f5abb62506ae6582cc60bb0a93eef863bc036d318957157842",
+    "InternDecision_scripts/config_intern_full_qwen_qa.yaml": "1cf12f3403ca5328bef8d5ccef3b95974a8794048a4de91c1b50053ac82ab3e3",
+    "InternDecision_scripts/config_intern_full_generate_qa.yaml": "24066005dd3613e8cb6c8ea7a901f0d6aeeaf56cf5245470472c3f2c0e3dca8d",
+    "InternDecision_scripts/intern_decision_engine.py": "41cb815123fbe0f41571ab2d1405c03a2ff9ec78946d0d974e9892f36ae38822",
+    "Jev_scripts/run_parallel.py": "1cd13d55a72652a7957ccbf448dab906bd7fe5e7affbf1f3b072ec380e6585a2",
+    "Jev_scripts/parallel_runner.py": "6117105c8b243cb56f05193d6e3a2e36a8e27d2ca307c050b83b3cbd8c01d110",
+    "data/express-bench.json": "977ced67fe7b72462745e7de5c52aeff0e6128dd1f8f85d14596953c95d3c59e"
+  },
+  "python_executable": "/ssd/wyzhang/miniconda3/envs/express-intern/bin/python",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "raw_output_dir": "/tmp/express-intern-full-qwen-qa-20261129",
+  "launcher": "/ssd/wyzhang/EXPRESS-Bench-runs/intern-all-calls-20261129/start_qwen_qa.sh",
+  "smoke": {
+    "fallback_one_question": "/tmp/express-intern-fallback-smoke-20261129",
+    "status": "completed",
+    "result_count": 1,
+    "intern_generate": "real checkpoint region, stop, image answer, and EAC calls passed on prior episode 0 image"
+  },
+  "metric_note": "EAC judge is Intern, whereas prior Qwen baseline used Qwen; compare raw metrics only with that caveat.",
+  "launch": {
+    "status": "running",
+    "launcher_pid": 1495341,
+    "started_at": "2026-11-29T00:51:56.286477+08:00",
+    "raw_output_dir": "/tmp/express-intern-full-qwen-qa-20261129",
+    "worker_count": 7,
+    "worker_pids": [
+      1495346,
+      1495347,
+      1495348,
+      1495349,
+      1495350,
+      1495351,
+      1495352
+    ]
+  }
+}

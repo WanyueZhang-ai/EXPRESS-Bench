@@ -1,0 +1,24 @@
+{
+  "cfg_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/harness-trained-cap4.yaml",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "metrics": {
+    "C_avg": 25.4,
+    "C_star_avg": 63.4,
+    "E_path": 25.4,
+    "d_T_avg": 6.755371707677841
+  },
+  "result_count": 100,
+  "schema_version": 1,
+  "total_questions": 100,
+  "trace_count": 329,
+  "worker_count": 8
+}

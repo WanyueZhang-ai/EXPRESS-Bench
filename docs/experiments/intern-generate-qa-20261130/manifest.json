@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-11-30T00:22:59.651780+08:00",
+  "status": "completed",
+  "protocol": "Full 2044 Fine-EQA; Intern-Decision-4B room, stop, EAC; Intern model.generate final QA",
+  "repo_worktree": "/ssd/wyzhang/.config/superpowers/worktrees/EXPRESS-Bench/intern-all-backends-20261129",
+  "git_commit": "f98053ade36acabd0bee9ce8d9f43b65c4f0906f",
+  "python_executable": "/ssd/wyzhang/miniconda3/envs/express-intern/bin/python",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "raw_output_dir": "/tmp/express-intern-full-generate-qa-20261130",
+  "result_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/intern-generate-qa-20261130",
+  "baseline": "/ssd/wyzhang/EXPRESS-Bench-runs/intern-all-calls-20261129",
+  "file_sha256": {
+    "main.py": "05f1f967f3d58c6fff8398c541080665dc3bb60a6f06dec574e235d2056f29f7",
+    "gpt.py": "c6c97111ab4464413f0ad1ad72aea60ebe1e04d74876c55e63d9d812638c7ea6",
+    "evaluation.py": "9e0e2e89efcff9e7f43a31470f21f850ce1937807f1fadafb2c6cf599d8a8c4a",
+    "InternDecision_scripts/full_call_backend.py": "86c6bfb2c95920f5abb62506ae6582cc60bb0a93eef863bc036d318957157842",
+    "InternDecision_scripts/intern_decision_engine.py": "41cb815123fbe0f41571ab2d1405c03a2ff9ec78946d0d974e9892f36ae38822",
+    "InternDecision_scripts/config_intern_full_generate_qa.yaml": "24066005dd3613e8cb6c8ea7a901f0d6aeeaf56cf5245470472c3f2c0e3dca8d",
+    "Jev_scripts/run_parallel.py": "1cd13d55a72652a7957ccbf448dab906bd7fe5e7affbf1f3b072ec380e6585a2",
+    "Jev_scripts/parallel_runner.py": "6117105c8b243cb56f05193d6e3a2e36a8e27d2ca307c050b83b3cbd8c01d110",
+    "data/express-bench.json": "977ced67fe7b72462745e7de5c52aeff0e6128dd1f8f85d14596953c95d3c59e"
+  },
+  "launcher_pid": 2605877,
+  "launched_at": "2026-11-30T00:23:42.972429+08:00",
+  "completed_at": "2026-11-30T18:55:13.165694+08:00",
+  "result_count": 2044
+}

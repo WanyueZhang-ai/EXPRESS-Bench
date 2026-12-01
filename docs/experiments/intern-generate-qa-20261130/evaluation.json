@@ -1,0 +1,57 @@
+{
+  "question_count": 2044,
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7
+  ],
+  "config": "/ssd/wyzhang/.config/superpowers/worktrees/EXPRESS-Bench/intern-all-backends-20261129/InternDecision_scripts/config_intern_full_generate_qa.yaml",
+  "backends": {
+    "region_backend": "intern_decision_4b",
+    "stop_backend": "intern_decision_4b",
+    "answer_backend": "intern_generate",
+    "judge_backend": "intern_decision_4b"
+  },
+  "metrics": {
+    "C": 44.33463796477495,
+    "C_star": 53.51272015655577,
+    "E_path": 28.245111700226992,
+    "d_T": 5.724236356695572
+  },
+  "baseline_metrics": {
+    "C": 44.593933463796475,
+    "C_star": 54.070450097847356,
+    "E_path": 28.61852826429746,
+    "d_T": 5.738235321283845
+  },
+  "delta_vs_qwen_qa": {
+    "C": -0.25929549902152615,
+    "C_star": -0.5577299412915835,
+    "E_path": -0.3734165640704674,
+    "d_T": -0.01399896458827321
+  },
+  "eac_distribution": {
+    "grounding": {
+      "0": 535,
+      "0.5": 260,
+      "1": 1249
+    },
+    "accuracy": {
+      "1": 760,
+      "2": 182,
+      "3": 139,
+      "4": 887,
+      "5": 76
+    }
+  },
+  "eac_accuracy_5_count": 76,
+  "finite_path_count": 2044,
+  "finite_goal_distance_count": 2008,
+  "ssd_load_failure_log_count": 2044,
+  "same_navigation_count_vs_qwen_qa": 313,
+  "completed_at": "2026-11-30T18:55:13.165694+08:00"
+}

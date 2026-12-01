@@ -1,0 +1,24 @@
+{
+  "cfg_file": "/ssd/wyzhang/EXPRESS-Bench/fine_eqa.yaml",
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "metrics": {
+    "C_avg": 51.545988258317024,
+    "C_star_avg": 62.906066536203525,
+    "E_path": 28.435456027975516,
+    "d_T_avg": 5.580648734764067
+  },
+  "result_count": 2044,
+  "schema_version": 1,
+  "total_questions": 2044,
+  "trace_count": 0,
+  "worker_count": 8
+}

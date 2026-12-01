@@ -1,0 +1,16 @@
+{
+  "phase": "ppo",
+  "checkpoint": "/ssd/wyzhang/all_models/Intern-Decision-4B",
+  "tasks": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train20.json",
+  "scene_root": "/ssd/wyzhang/EXPRESS-Bench/data",
+  "holdout_tasks": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/holdout100.json",
+  "output": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/train-eac-v2",
+  "device": "cuda:0",
+  "answer_device": "cuda:1",
+  "updates": 20,
+  "max_steps": 4,
+  "retrieval_frames": 1,
+  "reward_mode": "benchmark_accuracy",
+  "seed_data": null,
+  "seed": 42
+}
