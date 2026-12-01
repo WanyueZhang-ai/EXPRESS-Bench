@@ -1,0 +1,76 @@
+{
+  "all": {
+    "n": 100,
+    "benchmark_C_star_percent": 67.6,
+    "benchmark_C_percent": 28.5,
+    "full_score_accuracy_percent": 51.0,
+    "mean_grounding_grade": 0.3,
+    "mean_steps": 2.3,
+    "answer_errors": 0
+  },
+  "by_type": {
+    "attribute": {
+      "n": 19,
+      "benchmark_C_star_percent": 68.42105263157895,
+      "benchmark_C_percent": 32.63157894736842,
+      "full_score_accuracy_percent": 47.368421052631575,
+      "mean_grounding_grade": 0.34210526315789475,
+      "mean_steps": 2.8421052631578947,
+      "answer_errors": 0
+    },
+    "counting": {
+      "n": 8,
+      "benchmark_C_star_percent": 42.5,
+      "benchmark_C_percent": 0.0,
+      "full_score_accuracy_percent": 25.0,
+      "mean_grounding_grade": 0.0,
+      "mean_steps": 1.25,
+      "answer_errors": 0
+    },
+    "existence": {
+      "n": 21,
+      "benchmark_C_star_percent": 73.33333333333333,
+      "benchmark_C_percent": 33.333333333333336,
+      "full_score_accuracy_percent": 66.66666666666666,
+      "mean_grounding_grade": 0.3333333333333333,
+      "mean_steps": 2.5238095238095237,
+      "answer_errors": 0
+    },
+    "knowledge": {
+      "n": 9,
+      "benchmark_C_star_percent": 75.55555555555556,
+      "benchmark_C_percent": 42.22222222222222,
+      "full_score_accuracy_percent": 55.55555555555556,
+      "mean_grounding_grade": 0.4444444444444444,
+      "mean_steps": 1,
+      "answer_errors": 0
+    },
+    "location": {
+      "n": 8,
+      "benchmark_C_star_percent": 72.5,
+      "benchmark_C_percent": 12.5,
+      "full_score_accuracy_percent": 37.5,
+      "mean_grounding_grade": 0.1875,
+      "mean_steps": 2.625,
+      "answer_errors": 0
+    },
+    "object": {
+      "n": 11,
+      "benchmark_C_star_percent": 58.18181818181818,
+      "benchmark_C_percent": 22.727272727272727,
+      "full_score_accuracy_percent": 27.27272727272727,
+      "mean_grounding_grade": 0.2727272727272727,
+      "mean_steps": 2.4545454545454546,
+      "answer_errors": 0
+    },
+    "state": {
+      "n": 24,
+      "benchmark_C_star_percent": 70.0,
+      "benchmark_C_percent": 33.333333333333336,
+      "full_score_accuracy_percent": 62.5,
+      "mean_grounding_grade": 0.3333333333333333,
+      "mean_steps": 2.3333333333333335,
+      "answer_errors": 0
+    }
+  }
+}

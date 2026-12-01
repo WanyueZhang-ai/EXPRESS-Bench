@@ -12,7 +12,8 @@
       "E_path": 27.11,
       "d_T": 5.52,
       "d_T_finite_count": 2009,
-      "NPL": 0.436
+      "NPL": 0.436,
+      "results_jsonl": "historical/qwen3_vl_baseline.jsonl"
     },
     {
       "id": "jev_fair",
@@ -24,7 +25,8 @@
       "E_path": 4.17,
       "d_T": 6.27,
       "d_T_finite_count": 1977,
-      "NPL": 0.116
+      "NPL": 0.116,
+      "results_jsonl": "historical/jev_fair.jsonl"
     },
     {
       "id": "jev_semantic_oracle",
@@ -36,7 +38,8 @@
       "E_path": 2.81,
       "d_T": 6.58,
       "d_T_finite_count": 1975,
-      "NPL": 0.104
+      "NPL": 0.104,
+      "results_jsonl": "historical/jev_semantic_oracle.jsonl"
     },
     {
       "id": "intern_decision_image",
@@ -48,7 +51,8 @@
       "E_path": 11.02,
       "d_T": 6.12,
       "d_T_finite_count": 1989,
-      "NPL": 0.184
+      "NPL": 0.184,
+      "results_jsonl": "historical/intern_decision_image.jsonl"
     },
     {
       "id": "intern_vlm_state",
@@ -60,7 +64,8 @@
       "E_path": 15.46,
       "d_T": 6.7,
       "d_T_finite_count": 2001,
-      "NPL": 0.394
+      "NPL": 0.394,
+      "results_jsonl": "historical/intern_vlm_state.jsonl"
     },
     {
       "id": "intern_decision_objects",
@@ -72,7 +77,8 @@
       "E_path": 2.89,
       "d_T": 7.02,
       "d_T_finite_count": 1985,
-      "NPL": 0.069
+      "NPL": 0.069,
+      "results_jsonl": "historical/intern_decision_objects.jsonl"
     },
     {
       "id": "intern_direct_actions",
@@ -84,7 +90,8 @@
       "E_path": 32.04,
       "d_T": 7.15,
       "d_T_finite_count": 2044,
-      "NPL": 0.937
+      "NPL": 0.937,
+      "results_jsonl": "historical/intern_direct_actions.jsonl"
     }
   ]
 }

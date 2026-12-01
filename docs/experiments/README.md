@@ -16,17 +16,17 @@
 
 ## 历史 2,044 题模式对照
 
-以下为较早本地运行的汇总，来自[扩展分析报告](intern-modes-expanded-analysis.html)的全量表；[机器可读摘要](historical-variants-summary.json)保留覆盖数及有限 `d_T` 分母。原始逐题 pickle 和图像仍在本地。JEV 语义 oracle 使用当前视野语义信息，属于特权输入，且历史调用出现大量 HTTP 402 回退；历史运行与下面的新运行也未保持完全相同的模型和环境。
+以下为较早本地运行的汇总，来自[扩展分析报告](intern-modes-expanded-analysis.html)的全量表；[机器可读摘要](historical-variants-summary.json)保留覆盖数及有限 `d_T` 分母。原始 pickle 和图像仍在本地；逐题标量结果已导出为 JSONL。JEV 语义 oracle 使用当前视野语义信息，属于特权输入，且历史调用出现大量 HTTP 402 回退；历史运行与下面的新运行也未保持完全相同的模型和环境。
 
-| 历史条件 | C ↑ | C* ↑ | E_path ↑ | d_T ↓ |
-| --- | ---: | ---: | ---: | ---: |
-| Fine-EQA / Qwen3-VL-8B | 51.72 | 73.32 | 27.11 | 5.52 |
-| JEV fair / Qwen 回答与评分 | 27.73 | 67.01 | 4.17 | 6.27 |
-| JEV semantic oracle / Qwen 回答与评分 | 26.52 | 66.13 | 2.81 | 6.58 |
-| Intern `decision_image` / Qwen 回答与评分 | 48.47 | 74.08 | 11.02 | 6.12 |
-| Intern `vlm_state` / Qwen 回答与评分 | 39.30 | 70.30 | 15.46 | 6.70 |
-| Intern `decision_objects` / Qwen 回答与评分 | 32.94 | 66.76 | 2.89 | 7.02 |
-| Intern `direct_actions` / Qwen 回答与评分 | 33.60 | 70.08 | 32.04 | 7.15 |
+| 历史条件 | C ↑ | C* ↑ | E_path ↑ | d_T ↓ | 逐题结果 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Fine-EQA / Qwen3-VL-8B | 51.72 | 73.32 | 27.11 | 5.52 | [JSONL](historical/qwen3_vl_baseline.jsonl) |
+| JEV fair / Qwen 回答与评分 | 27.73 | 67.01 | 4.17 | 6.27 | [JSONL](historical/jev_fair.jsonl) |
+| JEV semantic oracle / Qwen 回答与评分 | 26.52 | 66.13 | 2.81 | 6.58 | [JSONL](historical/jev_semantic_oracle.jsonl) |
+| Intern `decision_image` / Qwen 回答与评分 | 48.47 | 74.08 | 11.02 | 6.12 | [JSONL](historical/intern_decision_image.jsonl) |
+| Intern `vlm_state` / Qwen 回答与评分 | 39.30 | 70.30 | 15.46 | 6.70 | [JSONL](historical/intern_vlm_state.jsonl) |
+| Intern `decision_objects` / Qwen 回答与评分 | 32.94 | 66.76 | 2.89 | 7.02 | [JSONL](historical/intern_decision_objects.jsonl) |
+| Intern `direct_actions` / Qwen 回答与评分 | 33.60 | 70.08 | 32.04 | 7.15 | [JSONL](historical/intern_direct_actions.jsonl) |
 
 `direct_actions` 有大量零路径题，路径效率权重会饱和；较高 `E_path` 不能单独说明导航更好。
 
@@ -44,12 +44,12 @@
 
 ## 100 题 PPO 与 10 题效率对照
 
-[完整 PPO20 报告](qa100-ppo20-20261123/report1123.md)包含 20 次训练更新、场景不重叠抽样、四步匹配对照、完整步数对照、成对 bootstrap 与行为诊断。完整步数下，原 checkpoint 的 `C/C*` 为 28.5/67.6，PPO20 为 24.7/64.4；平均探索步数为 2.30/29.79。成对 `C*` 差值的 95% 区间为 `[-10.2, +3.8]` 个百分点；不能称为稳定提升。机器可读 [基线](qa100-harness-baseline-20261123/parallel_summary.json)、[训练后](qa100-ppo20-20261123/after-fast/parallel_summary.json)、[成对分析](qa100-ppo20-20261123/analysis_full.json)和 [训练日志指标](qa100-ppo20-20261123/train-eac-v2/metrics.jsonl)一并保存。
+[完整 PPO20 报告](qa100-ppo20-20261123/report1123.md)包含 20 次训练更新、场景不重叠抽样、四步匹配对照、完整步数对照、成对 bootstrap 与行为诊断。完整步数下，原 checkpoint 的 `C/C*` 为 28.5/67.6，PPO20 为 24.7/64.4；平均探索步数为 2.30/29.79。成对 `C*` 差值的 95% 区间为 `[-10.2, +3.8]` 个百分点；不能称为稳定提升。机器可读 [基线](qa100-harness-baseline-20261123/parallel_summary.json)、[训练后](qa100-ppo20-20261123/after-fast/parallel_summary.json)、[成对分析](qa100-ppo20-20261123/analysis_full.json)和 [训练日志指标](qa100-ppo20-20261123/train-eac-v2/metrics.jsonl)一并保存。四组各 100 题的逐题导出：[原始基线](qa100-harness-baseline-20261123/results_original.jsonl)、[四步基线](qa100-ppo20-20261123/baseline-cap4/results_original.jsonl)、[四步 PPO](qa100-ppo20-20261123/after-cap4/results_original.jsonl)、[完整步数 PPO](qa100-ppo20-20261123/after-fast/results_original.jsonl)；[基线按题型汇总](qa100-ppo20-20261123/baseline_summary.json)及各运行的 manifest 也已归档。
 
 [四配置效率报告](efficiency/intern_efficiency_analysis.md)对同一 10 题测量运行时间、模型调用、fallback 和进程显存峰值。该实验使用 `detailed` profiling，含同步与 hook 开销；不能直接当作生产吞吐或全量质量排名。
 
 ## 归档口径与验证
 
-- 全量 JSONL 从原始 `results.pkl` 通过[静态 pickle 读取器](intern-generate-qa-20261130/safe_result_reader.py)提取九个标量字段；它不执行 pickle 对象构造。每个导出均核对题号 `0..2043` 恰好一次。原始 `NaN/Infinity` 距离在公开 JSONL 中写为 `null`，聚合指标沿用原始运行结果。
+- 全量 JSONL 从原始 `results.pkl` 通过[静态 pickle 读取器](intern-generate-qa-20261130/safe_result_reader.py)提取九个标量字段；它不执行 pickle 对象构造。全部七种历史模式和三次新全量导出均核对题号 `0..2043` 恰好一次；四组 PPO 导出均核对题号 `0..99` 恰好一次。原始 `NaN/Infinity` 距离在公开 JSONL 中写为 `null`，聚合指标沿用原始运行结果。
 - 报告和 manifest 保存原机器的绝对路径与启动时状态作为溯源信息；其中一些 `running` 字段是启动快照，最终状态以 `result_count=2044` 的汇总和报告为准。模型权重、HM3D 数据、图像、视频、临时日志和 pickle 未纳入 Git 历史。
 - 2026-12-01 在 `express-intern` 环境复测：本地功能分支 `94 passed, 6 subtests passed`；全调用 `87 passed, 3 subtests passed`；主动感知 `103 passed`；效率分析 `114 passed`；早期修复 `61 passed`；QA 浏览器 Node 测试 `2 passed`。命令为 `python -m pytest -q tests`（本地功能分支需设置 `LD_LIBRARY_PATH` 指向环境的 `lib`），以及 `node --test tests/qa_browser_logic.test.mjs`。这些是单元/接口测试，不能代替全量 Habitat 复跑。

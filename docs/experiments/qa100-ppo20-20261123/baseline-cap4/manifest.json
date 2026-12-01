@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "total_questions": 100,
+  "worker_count": 8,
+  "workers": [
+    {
+      "worker_id": 0,
+      "gpu_id": 0,
+      "count": 13,
+      "pending_count": 13,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_00/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_00"
+    },
+    {
+      "worker_id": 1,
+      "gpu_id": 1,
+      "count": 13,
+      "pending_count": 13,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_01/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_01"
+    },
+    {
+      "worker_id": 2,
+      "gpu_id": 2,
+      "count": 13,
+      "pending_count": 13,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_02/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_02"
+    },
+    {
+      "worker_id": 3,
+      "gpu_id": 3,
+      "count": 13,
+      "pending_count": 13,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_03/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_03"
+    },
+    {
+      "worker_id": 4,
+      "gpu_id": 4,
+      "count": 12,
+      "pending_count": 12,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_04/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_04"
+    },
+    {
+      "worker_id": 5,
+      "gpu_id": 5,
+      "count": 12,
+      "pending_count": 12,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_05/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_05"
+    },
+    {
+      "worker_id": 6,
+      "gpu_id": 6,
+      "count": 12,
+      "pending_count": 12,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_06/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_06"
+    },
+    {
+      "worker_id": 7,
+      "gpu_id": 7,
+      "count": 12,
+      "pending_count": 12,
+      "indices_file": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_07/pending_indices.json",
+      "output_dir": "/ssd/wyzhang/EXPRESS-Bench-runs/qa100-ppo20-20261123/baseline-cap4/shards/worker_07"
+    }
+  ]
+}
