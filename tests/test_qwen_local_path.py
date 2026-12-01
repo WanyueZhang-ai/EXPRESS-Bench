@@ -1,9 +1,27 @@
+"""The Qwen backend accepts a local checkpoint path override."""
+
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
 from pathlib import Path
 
-from gpt import QWEN3_VL_MODEL_PATH
+
+class QwenLocalPathTests(unittest.TestCase):
+    def test_qwen35_checkpoint_path_uses_environment_override(self):
+        with tempfile.TemporaryDirectory() as directory:
+            env = dict(os.environ, QWEN3_5_MODEL_PATH=directory)
+            result = subprocess.run(
+                [sys.executable, "-c", "from gpt import QWEN3_5_MODEL_PATH; print(QWEN3_5_MODEL_PATH)"],
+                cwd=Path(__file__).resolve().parents[1],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertEqual(result.stdout.strip(), directory)
 
 
-def test_qwen3_vl_path_is_local_model_directory():
-    model_path = Path(QWEN3_VL_MODEL_PATH)
-    assert model_path.is_dir()
-    assert (model_path / "config.json").is_file()
+if __name__ == "__main__":
+    unittest.main()
